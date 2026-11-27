@@ -1,0 +1,382 @@
+[
+ {
+  "fichier": "Fichier:Imsouane-4100-avoulot.jpg",
+  "nom": "imsouane-surf",
+  "legende": "Surfeurs à Imsouane",
+  "focus": [
+   0.45,
+   0.55
+  ],
+  "formats": [
+   {
+    "l": 1600,
+    "h": 900,
+    "suffixe": "-l",
+    "max_ko": 190
+   },
+   {
+    "l": 880,
+    "h": 1100,
+    "suffixe": "-p",
+    "max_ko": 130
+   }
+  ]
+ },
+ {
+  "fichier": "File:Plantation_arganier_Luc_Viatour.JPG",
+  "nom": "argan-plantation",
+  "legende": "Arganiers (photo prise dans la région d'Essaouira : à remplacer par une arganeraie du Souss)",
+  "focus": [
+   0.5,
+   0.55
+  ],
+  "formats": [
+   {
+    "l": 1600,
+    "h": 900,
+    "suffixe": "-l",
+    "max_ko": 190
+   },
+   {
+    "l": 880,
+    "h": 1100,
+    "suffixe": "-p",
+    "max_ko": 130
+   }
+  ],
+  "credit": {
+   "auteur": "Luc Viatour (lucnix.be)",
+   "licence": "CC BY SA 3.0"
+  }
+ },
+ {
+  "fichier": "File:\"Inmitten_einer_beeindruckenden_Granitlandschaft\"._04.jpg",
+  "nom": "tafraout-granit",
+  "legende": "Tafraout et ses montagnes de granit",
+  "focus": [
+   0.45,
+   0.5
+  ],
+  "formats": [
+   {
+    "l": 1600,
+    "h": 900,
+    "suffixe": "-l",
+    "max_ko": 190
+   },
+   {
+    "l": 880,
+    "h": 1100,
+    "suffixe": "-p",
+    "max_ko": 130
+   }
+  ]
+ },
+ {
+  "fichier": "Fichier:Sunset.agadir.jpg",
+  "nom": "agadir-couchant",
+  "legende": "Coucher de soleil sur l'Atlantique, Agadir",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "formats": [
+   {
+    "l": 1600,
+    "h": 900,
+    "suffixe": "-l",
+    "max_ko": 190
+   },
+   {
+    "l": 880,
+    "h": 1100,
+    "suffixe": "-p",
+    "max_ko": 130
+   }
+  ]
+ },
+ {
+  "fichier": "File:Door_Claudio_Bravo,_situado_en_Taroudant.jpg",
+  "nom": "taroudant-arcades",
+  "legende": "Arcades d'une demeure de Taroudant",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "formats": [
+   {
+    "l": 960,
+    "h": 720,
+    "max_ko": 95
+   }
+  ]
+ },
+ {
+  "fichier": "File:Landscape_beauty_of_Morocco.jpg",
+  "nom": "anti-atlas-fenetre",
+  "legende": "Fenêtre de roche sur une vallée de l'Anti-Atlas",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "formats": [
+   {
+    "l": 960,
+    "h": 720,
+    "max_ko": 95
+   }
+  ]
+ },
+ {
+  "fichier": "Fichier:La_Médina_chez_Coco_Polizzi.jpg",
+  "nom": "agadir-medina-polizzi",
+  "legende": "La médina d'Agadir (Coco Polizzi)",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "formats": [
+   {
+    "l": 960,
+    "h": 720,
+    "max_ko": 95
+   }
+  ]
+ },
+ {
+  "fichier": "Fichier:Tiznit_Gate.jpg",
+  "nom": "tiznit-porte",
+  "legende": "Une porte de Tiznit",
+  "focus": [
+   0.6,
+   0.5
+  ],
+  "formats": [
+   {
+    "l": 960,
+    "h": 720,
+    "max_ko": 95
+   }
+  ],
+  "credit": {
+   "auteur": "Zanatos (Wikipédia en arabe)",
+   "licence": "GFDL"
+  }
+ },
+ {
+  "fichier": "Fichier:MA.SS.Tagherat-Anekrim_(near-Agadir)_2018-08-11_Paradise-Valley_271_16x9-R_8192x4608.jpg",
+  "nom": "vallee-paradis",
+  "legende": "Vallée du Paradis, près d'Agadir",
+  "focus": [
+   0.45,
+   0.55
+  ],
+  "formats": [
+   {
+    "l": 960,
+    "h": 720,
+    "max_ko": 95
+   }
+  ]
+ },
+ {
+  "fichier": "File:Colored_Rocks_3.jpg",
+  "nom": "tafraout-rochers-peints",
+  "legende": "Rochers peints près de Tafraout",
+  "focus": [
+   0.5,
+   0.6
+  ],
+  "formats": [
+   {
+    "l": 960,
+    "h": 720,
+    "max_ko": 95
+   }
+  ]
+ },
+ {
+  "fichier": "Fichier:Plage_agadir_(2).jpg",
+  "nom": "agadir-plage-ombres",
+  "legende": "Plage d'Agadir, ombres de palmiers",
+  "focus": [
+   0.5,
+   0.6
+  ],
+  "formats": [
+   {
+    "l": 960,
+    "h": 720,
+    "max_ko": 95
+   }
+  ]
+ },
+ {
+  "fichier": "Fichier:Port_d'Agadir_2.JPG",
+  "nom": "agadir-port",
+  "legende": "Port de pêche d'Agadir",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "formats": [
+   {
+    "l": 960,
+    "h": 720,
+    "max_ko": 95
+   }
+  ]
+ },
+ {
+  "fichier": "File:\"Die_kleine_Schwester_von_Marrakesch\"._02.jpg",
+  "nom": "taroudant-remparts",
+  "legende": "Remparts de Taroudant",
+  "focus": [
+   0.5,
+   0.55
+  ],
+  "formats": [
+   {
+    "l": 960,
+    "h": 720,
+    "max_ko": 95
+   }
+  ]
+ },
+ {
+  "fichier": "File:Valley_of_Ammeln.jpg",
+  "nom": "ammeln-vallee",
+  "legende": "Vallée des Ammeln",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "formats": [
+   {
+    "l": 960,
+    "h": 720,
+    "max_ko": 95
+   }
+  ]
+ },
+ {
+  "fichier": "File:Northern_bald_ibis_(Geronticus_eremita).jpg",
+  "nom": "ibis-chauve",
+  "legende": "Ibis chauve, parc national de Souss-Massa",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "formats": [
+   {
+    "l": 960,
+    "h": 720,
+    "max_ko": 95
+   }
+  ],
+  "credit": {
+   "auteur": "Sharp Photography (sharpphotography.co.uk)",
+   "licence": "CC BY SA 4.0"
+  }
+ },
+ {
+  "fichier": "File:Tajine_marocain.jpg",
+  "nom": "tajine",
+  "legende": "Tajine",
+  "focus": [
+   0.55,
+   0.6
+  ],
+  "formats": [
+   {
+    "l": 960,
+    "h": 720,
+    "max_ko": 95
+   }
+  ]
+ },
+ {
+  "fichier": "File:Road_R104_in_Anti-Atlas_mountains,_Tiznit_Province,_Morocco.jpg",
+  "nom": "anti-atlas-route",
+  "legende": "Route dans l'Anti-Atlas, province de Tiznit",
+  "focus": [
+   0.5,
+   0.55
+  ],
+  "formats": [
+   {
+    "l": 960,
+    "h": 720,
+    "max_ko": 95
+   }
+  ],
+  "credit": {
+   "auteur": "Marek Ślusarczyk (Tupungato)",
+   "licence": "CC BY 3.0"
+  }
+ },
+ {
+  "fichier": "Fichier:Imsouane-ça_vax-avoulot.jpg",
+  "nom": "imsouane-planches",
+  "legende": "Planches de surf à Imsouane",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "formats": [
+   {
+    "l": 960,
+    "h": 720,
+    "max_ko": 95
+   }
+  ]
+ },
+ {
+  "fichier": "File:Chtouka_Ait_Baha_Agadir.jpg",
+  "nom": "chtouka-pierre",
+  "legende": "Bâtisse de pierre, Chtouka-Aït Baha",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "formats": [
+   {
+    "l": 960,
+    "h": 720,
+    "max_ko": 95
+   }
+  ]
+ },
+ {
+  "fichier": "File:Nature_Trail_Souss_Massa_Park_Oct25_A7CR_08053.jpg",
+  "nom": "massa-sentier",
+  "legende": "Sentier du parc national de Souss-Massa",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "formats": [
+   {
+    "l": 960,
+    "h": 720,
+    "max_ko": 95
+   }
+  ]
+ },
+ {
+  "fichier": "Fichier:مارينا_أكادير.jpg",
+  "nom": "agadir-marina-nuit",
+  "legende": "La marina d'Agadir la nuit",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "formats": [
+   {
+    "l": 960,
+    "h": 720,
+    "max_ko": 95
+   }
+  ]
+ }
+]
