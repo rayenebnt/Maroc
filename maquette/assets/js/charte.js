@@ -107,13 +107,10 @@
   }
 
   /* ---------- Apparitions et pauses ---------- */
+  // Les apparitions sont en CSS (liées au défilement) ; ici, seulement la pause des animations hors écran.
   function initVisibilite() {
     document.addEventListener('visibilitychange', () => doc.classList.toggle('onglet-cache', document.hidden));
-    if (!('IntersectionObserver' in window)) { $$('.revele,[data-trace]').forEach((e) => e.classList.add('is-vu')); return; }
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('is-vu'); io.unobserve(e.target); }
-    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-    $$('.revele,[data-trace]').forEach((e) => io.observe(e));
+    if (!('IntersectionObserver' in window)) return;
     const io2 = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('hors-ecran', !e.isIntersecting)), { rootMargin: '80px' });
     $$('[data-anime]').forEach((e) => io2.observe(e));
   }

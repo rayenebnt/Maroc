@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Azul — Direction artistique</title>
+<title>Direction artistique Azul</title>
 <meta name="description" content="Étape 1 de la maquette d'Azul, média du Souss-Massa : deux variantes de page d'accueil, pistes de logo, palette, typographies FR / AR / EN, motifs, arcs, composants et photographie.">
 <meta name="theme-color" content="#F6F0E6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Crect x='-34' y='-34' width='68' height='68' fill='%23B4532F'/%3E%3Crect x='-34' y='-34' width='68' height='68' fill='%23B4532F' transform='rotate(45)'/%3E%3Ccircle r='17' fill='%23F6F0E6'/%3E%3Crect x='-8.5' y='-8.5' width='17' height='17' fill='%23E2A13B'/%3E%3Crect x='-8.5' y='-8.5' width='17' height='17' fill='%23E2A13B' transform='rotate(45)'/%3E%3C/svg%3E">
@@ -12,7 +12,8 @@
 <style>
 /* ================= Planche de direction artistique (styles propres à cette page) ================= */
 body{font-size:16px}
-.da-barre{position:sticky;top:0;z-index:80;background:var(--verre);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-block-end:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:81;background:var(--bg)}
+.da-barre{position:sticky;top:env(safe-area-inset-top,0px);z-index:80;background:var(--verre);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-block-end:1px solid var(--line)}
 .da-barre .container{display:flex;align-items:center;gap:20px;height:64px}
 .da-barre .logo__embleme{width:34px;height:34px}
 .da-barre .logo__latin{font-size:24px}

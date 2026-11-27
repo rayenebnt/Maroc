@@ -63,7 +63,34 @@ def construire(page: str) -> pathlib.Path:
     return out
 
 
+def version_artifact(unique: pathlib.Path, dossier: pathlib.Path) -> pathlib.Path:
+    """Variante pour une publication en lien privé (Artifact) : la plateforme fournit elle-même
+    doctype, <html>, <head> et <body> ; la langue et le sens d'écriture sont posés par un script en tête."""
+    html = unique.read_text(encoding="utf-8")
+    m = re.search(r'<html lang="([a-z]+)" dir="(ltr|rtl)">', html)
+    lang, sens = (m.group(1), m.group(2)) if m else ("fr", "ltr")
+    for motif in (r"<!doctype html>\s*", r'<html[^>]*>\s*', r"</html>\s*", r"<head>\s*", r"</head>\s*", r"<body>\s*", r"</body>\s*",
+                  r'<meta charset="utf-8">\s*', r'<meta name="viewport"[^>]*>\s*', r'<meta name="theme-color"[^>]*>\s*',
+                  r'<meta name="description"[^>]*>\s*', r'<link rel="icon"[^>]*>\s*'):
+        html = re.sub(motif, "", html, count=1, flags=re.I)
+    titre = re.search(r"<title>.*?</title>", html).group(0)
+    html = html.replace(titre, titre + f'\n<script>document.documentElement.lang="{lang}";document.documentElement.dir="{sens}";</script>', 1)
+    dossier.mkdir(parents=True, exist_ok=True)
+    out = dossier / unique.name
+    out.write_text(html, encoding="utf-8")
+    print(f"{out} : {out.stat().st_size / 1024 / 1024:.2f} Mo (version Artifact)")
+    return out
+
+
 if __name__ == "__main__":
-    pages = sys.argv[1:] or [p for p in SORTIES if (RACINE / p).exists()]
+    args = sys.argv[1:]
+    dossier_artifact = None
+    if "--artifact" in args:
+        i = args.index("--artifact")
+        dossier_artifact = pathlib.Path(args[i + 1])
+        del args[i:i + 2]
+    pages = args or [p for p in SORTIES if (RACINE / p).exists()]
     for p in pages:
-        construire(p)
+        sortie = construire(p)
+        if dossier_artifact:
+            version_artifact(sortie, dossier_artifact)
