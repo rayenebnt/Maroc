@@ -31,12 +31,12 @@ PROVINCES = {
 }
 # Villes repères (coordonnées approximatives) ; rang 1 = chef-lieu affiché en grand
 VILLES = [
-    ("agadir", "Agadir", 30.4278, -9.5981, 1), ("inezgane", "Inezgane", 30.3558, -9.5464, 2),
-    ("biougra", "Biougra", 30.2144, -9.3708, 1), ("taroudant", "Taroudant", 30.4703, -8.8770, 1),
-    ("tiznit", "Tiznit", 29.6974, -9.7316, 1), ("tafraout", "Tafraout", 29.7197, -8.9725, 2),
-    ("tata", "Tata", 29.7428, -7.9725, 1), ("imsouane", "Imsouane", 30.8397, -9.8214, 2),
-    ("taghazout", "Taghazout", 30.5446, -9.7086, 2), ("taliouine", "Taliouine", 30.5317, -7.9239, 2),
-    ("aitbaha", "Aït Baha", 30.0700, -9.1530, 2), ("akka", "Akka", 29.3900, -8.2560, 2),
+    ("agadir", ("Agadir", "أكادير"), 30.4278, -9.5981, 1), ("inezgane", ("Inezgane", "إنزكان"), 30.3558, -9.5464, 2),
+    ("biougra", ("Biougra", "بيوكرى"), 30.2144, -9.3708, 1), ("taroudant", ("Taroudant", "تارودانت"), 30.4703, -8.8770, 1),
+    ("tiznit", ("Tiznit", "تيزنيت"), 29.6974, -9.7316, 1), ("tafraout", ("Tafraout", "تافراوت"), 29.7197, -8.9725, 2),
+    ("tata", ("Tata", "طاطا"), 29.7428, -7.9725, 1), ("imsouane", ("Imsouane", "إمسوان"), 30.8397, -9.8214, 2),
+    ("taghazout", ("Taghazout", "تغازوت"), 30.5446, -9.7086, 2), ("taliouine", ("Taliouine", "تالوين"), 30.5317, -7.9239, 2),
+    ("aitbaha", ("Aït Baha", "آيت باها"), 30.0700, -9.1530, 2), ("akka", ("Akka", "أقا"), 29.3900, -8.2560, 2),
 ]
 
 
@@ -61,7 +61,7 @@ def main() -> None:
         sortie["provinces"].append({"id": pid, "d": d, "x": round(cx / (6 * a)), "y": round(cy / (6 * a))})
     for vid, nom, lat, lon, rang in VILLES:
         x, y = proj(lon, lat)
-        sortie["villes"].append({"id": vid, "nom": nom, "x": round(x), "y": round(y), "rang": rang})
+        sortie["villes"].append({"id": vid, "nom": {"fr": nom[0], "ar": nom[1], "en": nom[0]}, "x": round(x), "y": round(y), "rang": rang})
     js = ("/* Carte schématique du Souss-Massa : 6 préfectures et provinces (outils/carte.py).\n"
           "   Polygones simplifiés d'après la géographie réelle, à remplacer par les contours officiels en production. */\n"
           f"window.CARTE_SOUSS = {json.dumps(sortie, ensure_ascii=False)};\n")

@@ -14,7 +14,7 @@ const path = require('path');
   for (const c of plan) {
     const ctx = await navigateur.newContext({ viewport: { width: c.largeur, height: c.hauteur }, deviceScaleFactor: 2, colorScheme: c.theme === 'dark' ? 'dark' : 'light' });
     const p = await ctx.newPage();
-    await p.addInitScript(([l, t]) => { try { localStorage.setItem('azul-langue', l); localStorage.setItem('azul-theme', t); } catch (e) { /* rien */ } }, [c.langue, c.theme]);
+    await p.addInitScript(([l, t]) => { try { localStorage.setItem('azul-langue', l); localStorage.setItem('azul-theme', t); localStorage.setItem('azul-cookies', 'refus'); } catch (e) { /* rien */ } }, [c.langue, c.theme]);
     await p.goto('file://' + path.resolve(page), { waitUntil: 'load' });
     await p.waitForTimeout(600);
     const H = await p.evaluate(() => document.documentElement.scrollHeight);

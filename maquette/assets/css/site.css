@@ -21,8 +21,9 @@ a.utile__item:hover{color:var(--ink)}
 .utile__reseaux a{width:28px;height:28px}
 .utile__reseaux .ico{width:15px;height:15px}
 .barre__lettre{margin-inline-start:4px}
-@media (max-width:1320px){.barre__lettre{display:none}}
-@media (max-width:1180px){.utile__reseaux{display:none}}
+@media (max-width:1560px){.barre__lettre{display:none}}
+@media (max-width:1460px){.barre .recherche-btn span,.barre .recherche-btn kbd{display:none}.barre .recherche-btn{width:42px;padding:0;justify-content:center}.nav a{padding-inline:10px}}
+@media (max-width:1180px){.utile .utile__reseaux{display:none}}
 @media (max-width:860px){.barre__langues{display:none}}
 @media (max-width:720px){.utile__priere{display:inline-flex}.barre .theme-btn{display:none}}
 
@@ -97,7 +98,7 @@ html[lang="ar"] .sans-ar .badge--repli,html[lang="en"] .sans-en .badge--repli{di
 .menu-mobile__tete{display:flex;align-items:center;justify-content:space-between;padding-block-start:env(safe-area-inset-top,0px)}
 .menu-mobile__nav{display:grid}
 .menu-mobile__nav a{font-family:var(--f-titre);font-weight:560;font-size:calc(28px * var(--k-titre));padding-block:10px;border-block-end:1px solid var(--line);font-variation-settings:var(--var-titre)}
-.menu-mobile__services{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.menu-mobile__services{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .menu-mobile__services a{display:flex;align-items:center;gap:10px;padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);font-weight:600}
 .menu-mobile__bas{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 
@@ -157,5 +158,5 @@ body.dock-ouvert,html.dock-ouvert body{padding-block-end:110px}
 .pied__bas .container{display:grid;gap:8px}
 .pied__liens{display:flex;flex-wrap:wrap;gap:6px 20px}
 .pied__liens a,.pied__liens button{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;font-size:inherit}
-@media (max-width:980px){.pied__grille{grid-template-columns:1fr 1fr}.pied__marque{grid-column:1/-1}}
-@media (max-width:520px){.pied__grille{grid-template-columns:1fr}}
+@media (max-width:980px){.pied__grille{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pied__marque{grid-column:1/-1}}
+@media (max-width:520px){.pied__grille{grid-template-columns:minmax(0,1fr)}}

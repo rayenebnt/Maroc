@@ -200,6 +200,8 @@
       titre: L('Championnat national de surf', 'البطولة الوطنية لركوب الأمواج', 'National surf championship') },
     { id: 'e4', type: 'marches', j: '10', m: 'dec', fin: L('chaque jeudi', 'كل خميس', 'every Thursday'), jour: L('Jeu.', 'الخميس', 'Thu'), lieu: L('Tiznit', 'تيزنيت', 'Tiznit'), prov: 'tiznit',
       titre: L("Le marché des coopératives d'argan", 'سوق تعاونيات الأركان', "The argan cooperatives' market") },
+    { id: 'e8', type: 'culture', j: '19', m: 'dec', jour: L('Sam.', 'السبت', 'Sat'), lieu: L('Théâtre de verdure, Agadir', 'مسرح الهواء الطلق، أكادير', 'Open-air theatre, Agadir'), prov: 'agadir',
+      titre: L('Concert : la nouvelle scène des rways', 'حفل: الجيل الجديد من الروايس', 'Concert: the new generation of rways') },
     { id: 'e5', type: 'fetes', j: '14', m: 'jan', jour: L('Jeu.', 'الخميس', 'Thu'), lieu: L('Toute la région', 'كل الجهة', 'Across the region'), prov: 'region',
       titre: L('Yennayer 2977, le Nouvel An amazigh', 'ينّاير 2977، رأس السنة الأمازيغية', 'Yennayer 2977, the Amazigh New Year') },
     { id: 'e6', type: 'festivals', j: '5', m: 'feb', fin: L('au 7 févr.', 'إلى 7 فبراير', 'to 7 Feb'), jour: L('Ven.', 'الجمعة', 'Fri'), lieu: L('Tafraout', 'تافراوت', 'Tafraout'), prov: 'tiznit',

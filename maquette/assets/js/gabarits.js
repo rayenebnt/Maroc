@@ -17,6 +17,7 @@
     ['titre', 'chapo', 'alt', 'genre', 'duree', 'quand'].forEach((c) => reg(`${a.id}_${c}`, a[c]));
     a.langues = LANGS.filter((l) => l === 'fr' || (a.titre[l] != null));
   });
+  (window.CARTE_SOUSS?.villes || []).forEach((v) => reg('ville_' + v.id, v.nom));
   D.provinces.forEach((p) => { reg('prov_' + p.id, p.nom); reg('provtype_' + p.id, p.type); reg('provchef_' + p.id, p.chef); p.voir.forEach((v, i) => reg(`provvoir_${p.id}_${i}`, v)); });
   reg('prov_region', { fr: 'Toute la région', ar: 'كل الجهة', en: 'Across the region' });
   D.rubriques.forEach((r) => r.sous.forEach((s, i) => reg(`rubsous_${r.id}_${i}`, s)));
@@ -256,7 +257,7 @@
 
   G.rubriques = () => {
     const B = D.blocs;
-    const chiffres = D.chiffres.map((c, i) => `<div class="chiffre"><b class="chiffre__v chiffres" data-compte="${c.v}" data-decimales="${c.decimales || 0}" data-suffixe="${esc(c.suffixe)}">${(c.decimales ? c.v.toFixed(c.decimales).replace('.', ',') : c.v.toLocaleString('fr-FR')).replace(/ /g, ' ')}${esc(c.suffixe)}</b>${t('ch_' + i)}</div>`).join('');
+    const chiffres = D.chiffres.map((c, i) => `<div class="chiffre"><b class="chiffre__v chiffres"><bdi dir="ltr" data-compte="${c.v}" data-decimales="${c.decimales || 0}" data-suffixe="${esc(c.suffixe)}">${new Intl.NumberFormat({ fr: 'fr-MA', ar: 'ar-MA', en: 'en-GB' }[lang()], { minimumFractionDigits: c.decimales || 0, maximumFractionDigits: c.decimales || 0 }).format(c.v)}${esc(c.suffixe)}</bdi></b>${t('ch_' + i)}</div>`).join('');
     return `<section class="section rubrique" id="societe" aria-labelledby="societe-titre">
       <div class="container">
         ${teteSection(t('societe_sous'), `<span id="societe-titre" data-t="nav_societe">${esc(val('nav_societe'))}</span>`, null, ['#societe', 'tout_voir'])}
@@ -346,7 +347,7 @@
     const C = window.CARTE_SOUSS;
     const carteSvg = `<svg class="carte-souss__svg" viewBox="${C.viewBox}" role="group" ${ta([['aria-label', 'carte_titre']])}>
       ${C.provinces.map((p) => `<path class="province" data-province="${p.id}" d="${p.d}" tabindex="0" role="button" ${ta([['aria-label', 'prov_' + p.id]])}/>`).join('')}
-      ${C.villes.map((v) => `<g class="ville ville--${v.rang}"><circle cx="${v.x}" cy="${v.y}" r="${v.rang === 1 ? 6 : 4}"/><text x="${v.x + 10}" y="${v.y + 5}">${esc(v.nom)}</text></g>`).join('')}
+      ${C.villes.map((v) => `<g class="ville ville--${v.rang}"><circle cx="${v.x}" cy="${v.y}" r="${v.rang === 1 ? 6 : 4}"/>${t('ville_' + v.id, 'text', `x="${v.x + 10}" y="${v.y + 5}"`)}</g>`).join('')}
       <text class="carte-souss__ocean" x="40" y="${parseInt(C.viewBox.split(' ')[3], 10) - 40}" data-t="ocean">${esc(val('ocean'))}</text>
     </svg>`;
     const panneau = (p, i) => `<div class="province-info" data-info-province="${p.id}"${i ? ' hidden' : ''}>
@@ -424,7 +425,7 @@
       ${teteSection(null, `<span id="images-titre" data-t="images_titre">${esc(val('images_titre'))}</span>`, null, ['#images', 'envoyer_photos'])}
       <div class="images__grille">
         <figure class="images__jour"><img src="assets/img/${I.jour.img}.webp" width="960" height="720" ${ta([['alt', 'im_jour']])} loading="lazy" decoding="async"><figcaption><span class="kicker" style="--kc:var(--safran-clair)" data-t="photo_jour">${esc(val('photo_jour'))}</span>${t('im_jour', 'b')}<small>${esc(I.jour.credit)}</small></figcaption></figure>
-        ${I.galerie.map((g, i) => `<figure class="images__vignette"><img src="assets/img/${g.img}.webp" width="960" height="720" ${ta([['alt', 'im_' + i]])} loading="lazy" decoding="async"><figcaption data-t="im_${i}">${esc(val('im_' + i))}</figcaption></figure>`).join('')}
+        ${I.galerie.slice(0, 4).map((g, i) => `<figure class="images__vignette"><img src="assets/img/${g.img}.webp" width="960" height="720" ${ta([['alt', 'im_' + i]])} loading="lazy" decoding="async"><figcaption data-t="im_${i}">${esc(val('im_' + i))}</figcaption></figure>`).join('')}
       </div>
     </div>
   </section>`;
