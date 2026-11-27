@@ -350,7 +350,7 @@ body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;ba
 .utile__item{display:inline-flex;align-items:center;gap:6px}
 .utile__item b{color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
 .utile__item svg{width:16px;height:16px}
-.barre .container{display:flex;align-items:center;gap:28px;height:78px}
+.barre > .container{display:flex;align-items:center;gap:28px;height:78px}
 .nav{display:flex;align-items:center;gap:2px;margin-inline-start:6px}
 .nav a{position:relative;padding:10px 12px;border-radius:999px;font-weight:600;font-size:calc(15px * var(--k));color:var(--ink-2);transition:color .25s,background-color .25s;white-space:nowrap}
 .nav a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
@@ -370,8 +370,8 @@ body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;ba
 .entete--sur-image .langues button{color:rgba(255,255,255,.8)}
 .entete--sur-image .langues button[aria-pressed="true"]{background:#fff;color:var(--encre)}
 @media (max-width:1180px){.nav,.utile__liens{display:none}.burger{display:inline-grid}}
-@media (max-width:420px){.barre .container{gap:10px}.barre__actions{gap:6px}.barre .langues button{min-width:30px;padding-inline:6px}.barre .logo__embleme{width:38px;height:38px}.barre .logo__latin{font-size:26px}.barre .logo{gap:9px}}
-@media (max-width:720px){.utile__meteo,.utile__langues-bis{display:none}.recherche-btn span,.recherche-btn kbd{display:none}.recherche-btn{width:42px;padding:0;justify-content:center}.barre .container{height:66px;gap:14px}}
+@media (max-width:420px){.barre > .container{gap:10px}.barre__actions{gap:6px}.barre .langues button{min-width:30px;padding-inline:6px}.barre .logo__embleme{width:38px;height:38px}.barre .logo__latin{font-size:26px}.barre .logo{gap:9px}}
+@media (max-width:720px){.utile__meteo,.utile__langues-bis{display:none}.recherche-btn span,.recherche-btn kbd{display:none}.recherche-btn{width:42px;padding:0;justify-content:center}.barre > .container{height:66px;gap:14px}}
 
 /* ---------- Logo ---------- */
 .logo{display:inline-flex;align-items:center;gap:12px;color:var(--ink);flex-shrink:0}

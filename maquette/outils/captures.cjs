@@ -20,6 +20,15 @@ const path = require('path');
     const H = await p.evaluate(() => document.documentElement.scrollHeight);
     for (let y = 0; y < H; y += 700) { await p.evaluate((v) => window.scrollTo(0, v), y); await p.waitForTimeout(35); }
     await p.evaluate(([s, d]) => { const el = s === 'haut' ? null : document.querySelector(s); window.scrollTo(0, el ? el.getBoundingClientRect().top + scrollY + d : 0); }, [c.selecteur, c.decalage || 0]);
+    // actions facultatives : survol, clic, saisie, touche
+    if (c.actions) await p.waitForTimeout(800); // laisse l'en-tête escamotable réapparaître
+    for (const a of c.actions || []) {
+      if (a.type === 'survol') await p.hover(a.cible);
+      if (a.type === 'clic') await p.$eval(a.cible, (el) => el.click());
+      if (a.type === 'saisie') await p.keyboard.type(a.texte, { delay: 20 });
+      if (a.type === 'touche') await p.keyboard.press(a.touche);
+      await p.waitForTimeout(a.attente || 400);
+    }
     await p.waitForTimeout(2600);
     const png = path.join(dossier, c.nom + '.png');
     await p.screenshot({ path: png });

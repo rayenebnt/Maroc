@@ -1,6 +1,6 @@
 /* Azul — gabarits du site (HTML généré à partir de DONNEES, dans la langue courante).
  * Chaque texte porte data-t="clé" : le changement de langue remplace les textes sans reconstruire la page.
- * Utilisation dans la page : <div class="…"></div><script>Gabarits.monter('nom')</script>
+ * Utilisation dans la page : un conteneur vide, suivi d'un script qui appelle Gabarits.monter('nom')
  * (le conteneur est rempli pendant la lecture de la page : le premier affichage est déjà complet). */
 (function () {
   'use strict';
@@ -43,6 +43,11 @@
 
   /* ---------- Outils ---------- */
   const lang = () => (document.documentElement.getAttribute('lang') || 'fr').slice(0, 2);
+  // Chemin d'une photo (assets/img/<nom>.webp). build.py remplace cette ligne par une table d'images intégrées.
+  const IMG = (nom) => `assets/img/${nom}.webp`;
+  // Photos déclinées en variantes (-l paysage, -p portrait, -v vignette) : choisir la bonne selon l'usage
+  const VARIANTES = new Set(['imsouane-surf', 'argan-plantation', 'tafraout-granit', 'agadir-couchant']);
+  const variante = (nom, usage) => (VARIANTES.has(nom) ? `${nom}-${usage === 'grand' ? 'l' : 'v'}` : nom);
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const val = (cle) => { const l = lang(); return TX[l][cle] ?? TX.fr[cle] ?? ''; };
   const repli = (cle) => (lang() !== 'fr' && !(cle in TX[lang()]) && cle in TX.fr ? ' lang="fr" dir="ltr" data-repli="1"' : '');
@@ -54,9 +59,9 @@
     return paires.map(([a, c]) => `${a}="${esc(val(c))}"`).join(' ') + ` data-t-attr="${decl}"`;
   };
   const ico = (id, cls = '') => `<svg class="ico${cls ? ' ' + cls : ''}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
-  const img = (nom, w = 960, h = 720, alt = '', extra = '') => `<img src="assets/img/${nom}.webp" width="${w}" height="${h}" alt="${alt}" ${extra || 'loading="lazy" decoding="async"'}>`;
+  const img = (nom, w = 960, h = 720, alt = '', extra = '') => `<img src="${IMG(nom)}" width="${w}" height="${h}" alt="${alt}" ${extra || 'loading="lazy" decoding="async"'}>`;
   const dims = (nom) => (/-l$/.test(nom) ? [1600, 900] : /-p$/.test(nom) ? [880, 1100] : /-v$/.test(nom) ? [132, 162] : [960, 720]);
-  const imgA = (a, extra) => { const [w, h] = dims(a.img); return a.img ? `<img src="assets/img/${a.img}.webp" width="${w}" height="${h}" ${a.alt ? ta([['alt', a.id + '_alt']]) : 'alt=""'} ${extra || 'loading="lazy" decoding="async"'}>` : ''; };
+  const imgA = (a, extra, usage) => { const nom = a.img && variante(a.img, usage); const [w, h] = dims(nom || ''); return a.img ? `<img src="${IMG(nom)}" width="${w}" height="${h}" ${a.alt ? ta([['alt', a.id + '_alt']]) : 'alt=""'} ${extra || 'loading="lazy" decoding="async"'}>` : ''; };
   const chip = (rub, extra = '') => `<span class="chip chip--${rub}${extra}" data-t="nav_${rub}">${esc(val('nav_' + rub))}</span>`;
   const absences = (a) => LANGS.filter((l) => !a.langues.includes(l)).map((l) => ' sans-' + l).join('');
   const badgeRepli = `<span class="badge badge--repli" data-t="en_francais">${esc(val('en_francais'))}</span>`;
@@ -69,7 +74,7 @@
 
   /* ---------- Cartes d'article ---------- */
   const carte = {
-    grande: (a) => `<a class="carte carte--grande${absences(a)}" href="${lienArticle(a)}"><div class="carte__media">${imgA(a)}</div>${chip(a.rub)}${t(a.id + '_titre', 'span', 'class="carte__titre"')}${a.chapo ? t(a.id + '_chapo', 'span', 'class="carte__chapo"') : ''}${meta(a)}</a>`,
+    grande: (a) => `<a class="carte carte--grande${absences(a)}" href="${lienArticle(a)}"><div class="carte__media">${imgA(a, '', 'grand')}</div>${chip(a.rub)}${t(a.id + '_titre', 'span', 'class="carte__titre"')}${a.chapo ? t(a.id + '_chapo', 'span', 'class="carte__chapo"') : ''}${meta(a)}</a>`,
     compacte: (a) => `<a class="carte carte--compacte${absences(a)}" href="${lienArticle(a)}"><div class="carte__media">${imgA(a)}</div><div class="carte__corps">${chip(a.rub)}${t(a.id + '_titre', 'span', 'class="carte__titre"')}${meta(a)}</div></a>`,
     ligne: (a) => `<a class="carte carte--ligne${absences(a)}" href="${lienArticle(a)}">${chip(a.rub)}${t(a.id + '_titre', 'span', 'class="carte__titre"')}${meta(a)}</a>`,
     arc: (a, type = 'outrepasse') => `<a class="carte carte--une${absences(a)}" href="${lienArticle(a)}"><div class="carte__media arc" data-arc="${type}">${imgA(a)}</div>${chip(a.rub)}${t(a.id + '_titre', 'span', 'class="carte__titre"')}${a.chapo ? t(a.id + '_chapo', 'span', 'class="carte__chapo"') : ''}${meta(a)}</a>`,
@@ -141,7 +146,7 @@
         ${D.rubriques.map((r, i) => `<a href="#${r.id === 'actu' ? 'fil' : r.id}" data-mega="${r.id}" aria-haspopup="true" aria-expanded="false"${i === 0 ? ' aria-current="page"' : ''} data-t="nav_${r.id}">${esc(val('nav_' + r.id))}</a>`).join('')}
       </nav>
       <div class="barre__actions">
-        <button type="button" class="recherche-btn" data-ouvrir-recherche>${ico('recherche')}${t('rechercher')}<kbd>/</kbd></button>
+        <button type="button" class="recherche-btn" data-ouvrir-recherche ${ta([['aria-label', 'rechercher']])}>${ico('recherche')}${t('rechercher')}<kbd aria-hidden="true">/</kbd></button>
         ${langues('barre__langues')}
         ${boutonTheme()}
         <a href="#lettre" class="btn btn--safran btn--petit barre__lettre">${t('newsletter')}</a>
@@ -176,13 +181,13 @@
       <div class="hero-a__visuel" data-arc-cadre="brise">
         <div class="hero-a__orne" data-medaillon="principal" data-rayon="5" data-epaisseur="1"></div>
         <div class="arc hero-a__arc" data-arc="brise">
-          ${unes.map((a, i) => `<img class="hero-a__img${i === 0 ? ' is-actif' : ''}" data-slide="${i}" src="assets/img/${a.img}-p.webp" width="880" height="1100" ${ta([['alt', a.id + '_alt']])} ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`).join('')}
+          ${unes.map((a, i) => `<img class="hero-a__img${i === 0 ? ' is-actif' : ''}" data-slide="${i}" src="${IMG(a.img + '-p')}" width="880" height="1100" ${ta([['alt', a.id + '_alt']])} ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`).join('')}
         </div>
       </div>
     </div>
     <div class="container">
       <div class="hero-a__controles" role="group" ${ta([['aria-label', 'choisir_une']])}>
-        ${unes.map((a, i) => `<button type="button" class="ctrl${i === 0 ? ' is-actif' : ''}" data-aller="${i}"><span class="arc ctrl__vignette" data-arc="plein"><img src="assets/img/${a.img}-v.webp" alt="" width="132" height="162"></span><span class="ctrl__textes"><span class="ctrl__rub" data-t="nav_${a.rub}">${esc(val('nav_' + a.rub))}</span>${t(a.id + '_titre', 'span', 'class="ctrl__titre"')}</span><span class="progres"><i></i></span></button>`).join('')}
+        ${unes.map((a, i) => `<button type="button" class="ctrl${i === 0 ? ' is-actif' : ''}" data-aller="${i}"><span class="arc ctrl__vignette" data-arc="plein"><img src="${IMG(a.img + '-v')}" alt="" width="132" height="162"></span><span class="ctrl__textes"><span class="ctrl__rub" data-t="nav_${a.rub}">${esc(val('nav_' + a.rub))}</span>${t(a.id + '_titre', 'span', 'class="ctrl__titre"')}</span><span class="progres"><i></i></span></button>`).join('')}
       </div>
     </div>
   </section>`;
@@ -424,8 +429,8 @@
     <div class="container">
       ${teteSection(null, `<span id="images-titre" data-t="images_titre">${esc(val('images_titre'))}</span>`, null, ['#images', 'envoyer_photos'])}
       <div class="images__grille">
-        <figure class="images__jour"><img src="assets/img/${I.jour.img}.webp" width="960" height="720" ${ta([['alt', 'im_jour']])} loading="lazy" decoding="async"><figcaption><span class="kicker" style="--kc:var(--safran-clair)" data-t="photo_jour">${esc(val('photo_jour'))}</span>${t('im_jour', 'b')}<small>${esc(I.jour.credit)}</small></figcaption></figure>
-        ${I.galerie.slice(0, 4).map((g, i) => `<figure class="images__vignette"><img src="assets/img/${g.img}.webp" width="960" height="720" ${ta([['alt', 'im_' + i]])} loading="lazy" decoding="async"><figcaption data-t="im_${i}">${esc(val('im_' + i))}</figcaption></figure>`).join('')}
+        <figure class="images__jour"><img src="${IMG(I.jour.img)}" width="960" height="720" ${ta([['alt', 'im_jour']])} loading="lazy" decoding="async"><figcaption><span class="kicker" style="--kc:var(--safran-clair)" data-t="photo_jour">${esc(val('photo_jour'))}</span>${t('im_jour', 'b')}<small>${esc(I.jour.credit)}</small></figcaption></figure>
+        ${I.galerie.slice(0, 4).map((g, i) => `<figure class="images__vignette"><img src="${IMG(g.img)}" width="960" height="720" ${ta([['alt', 'im_' + i]])} loading="lazy" decoding="async"><figcaption data-t="im_${i}">${esc(val('im_' + i))}</figcaption></figure>`).join('')}
       </div>
     </div>
   </section>`;
@@ -508,5 +513,5 @@
     if (cible.hasAttribute('data-remplacer')) cible.outerHTML = G[nom](); else cible.innerHTML = G[nom]();
   }
 
-  window.Gabarits = { monter, G, A, val, esc, lang, t, ta, ico, chip, carte, absences };
+  window.Gabarits = { monter, G, A, val, esc, lang, t, ta, ico, chip, carte, absences, IMG, variante };
 })();

@@ -8,6 +8,7 @@ tout est intégré (styles, scripts, polices, images), le fichier s'ouvre par do
 Pages : direction-artistique.html -> azul-direction-artistique.html ; index.html -> azul-maquette.html
 """
 import base64
+import json
 import pathlib
 import re
 import sys
@@ -52,6 +53,11 @@ def construire(page: str) -> pathlib.Path:
         return "<script>\n" + code + "\n</script>"
     html = re.sub(r'<script src="([^"]+\.js)"></script>', script, html)
 
+    # photos appelées par les gabarits : table d'images intégrées, une seule fois chacune
+    if "const IMG = (nom) => `assets/img/${nom}.webp`;" in html:
+        table = {p.stem: data_uri(p) for p in sorted((RACINE / "assets/img").glob("*.webp"))}
+        html = html.replace("const IMG = (nom) => `assets/img/${nom}.webp`;",
+                            "const IMG_DATA = " + json.dumps(table) + ";\n  const IMG = (nom) => IMG_DATA[nom];")
     html = re.sub(r'(src|href)="(assets/[^"]+\.(?:webp|jpg|png|svg))"', lambda m: f'{m.group(1)}="{data_uri(RACINE / m.group(2))}"', html)
     html = integrer_urls(html, RACINE)
     html = re.sub(r'href="([A-Z]+\.md)"', lambda m: f'href="{DEPOT}{m.group(1)}"', html)
@@ -74,6 +80,11 @@ def version_artifact(unique: pathlib.Path, dossier: pathlib.Path) -> pathlib.Pat
                   r'<meta name="description"[^>]*>\s*', r'<link rel="icon"[^>]*>\s*'):
         html = re.sub(motif, "", html, count=1, flags=re.I)
     titre = re.search(r"<title>.*?</title>", html).group(0)
+    # titre de publication : un nom court, sans signature
+    nom = {"azul-maquette.html": "Maquette Azul", "azul-direction-artistique.html": "Direction artistique Azul"}.get(unique.name)
+    if nom:
+        html = html.replace(titre, f"<title>{nom}</title>", 1)
+        titre = f"<title>{nom}</title>"
     html = html.replace(titre, titre + f'\n<script>document.documentElement.lang="{lang}";document.documentElement.dir="{sens}";</script>', 1)
     dossier.mkdir(parents=True, exist_ok=True)
     out = dossier / unique.name

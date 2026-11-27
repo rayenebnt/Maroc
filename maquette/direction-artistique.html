@@ -282,6 +282,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .choix b{display:block;font-family:var(--f-titre);font-weight:600;font-size:19px;margin-block-end:8px}
 .choix p{font-size:14px;color:var(--ink-2);line-height:1.55}
 .choix p strong{color:var(--ink)}
+.choix--retenu{border-color:color-mix(in srgb,var(--argan) 45%,transparent);background:color-mix(in srgb,var(--argan) 7%,var(--surface))}
+.retenu{display:inline-flex;align-items:center;gap:6px;height:24px;padding-inline:10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--argan);color:#fff;vertical-align:middle;margin-inline-start:10px}
+.retenu--essai{background:var(--safran);color:var(--encre)}
 @media (max-width:900px){.valider{grid-template-columns:1fr}}
 .pied{padding-block:36px 48px;border-block-start:1px solid var(--line);font-size:13px;color:var(--ink-3)}
 .pied .container{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
@@ -377,7 +380,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <p>Les deux variantes racontent les trois mêmes « unes », pour comparer à contenu égal. Elles défilent seules (barre de progression), se mettent en pause au survol et changent de langue avec le sélecteur en haut de la planche : passez en <b lang="ar">ع</b> pour voir la mise en page basculer de droite à gauche.</p>
     </div>
     <div class="variante-tete">
-      <div><div class="etiquette">Variante A</div><h3>« Fenêtre » <span>éditoriale et lumineuse</span></h3></div>
+      <div><div class="etiquette">Variante A</div><h3>« Fenêtre » <span>éditoriale et lumineuse</span><em class="retenu">Retenue</em></h3></div>
       <p>Esprit magazine : fond sable, grande typographie, la photo dans un arc brisé (la porte marocaine) cerné d'un filet safran, une rosace qui tourne très lentement derrière. Calme, élégante, très lisible.</p>
     </div>
   </div>
@@ -560,7 +563,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           <div class="plaque plaque--nuit"><span class="logo"><svg class="logo__embleme" aria-hidden="true" style="--em1:#E27D56;--em3:#0B1220"><use href="#em-khatam"/></svg><span class="logo__noms"><span class="logo__latin">Azul</span><span class="logo__autres"><span lang="ar">أزول</span><i></i><span lang="zgh-Tfng">ⴰⵣⵓⵍ</span></span></span></span></div>
         </div>
         <div class="piste__favicons"><svg width="48" height="48" aria-hidden="true" style="background:#F6F0E6"><use href="#em-khatam" x="7" y="6" width="35" height="36"/></svg><svg width="32" height="32" aria-hidden="true" style="background:#0B1220;--em1:#E27D56;--em3:#0B1220"><use href="#em-khatam" x="4" y="4" width="23" height="24"/></svg><svg width="20" height="20" aria-hidden="true"><use href="#em-khatam" x="3" y="2" width="14" height="15"/></svg><span class="note">favicon, application</span></div>
-        <div><span class="kicker">Piste 1</span><h3>Khatam, l'étoile</h3><p>L'étoile à huit branches du zellige (deux carrés entrelacés) en terre de Taroudant, un cœur safran. Classique, chaleureuse, immédiatement marocaine.</p></div>
+        <div><span class="kicker">Piste 1</span><h3>Khatam, l'étoile <em class="retenu">Retenue</em></h3><p>L'étoile à huit branches du zellige (deux carrés entrelacés) en terre de Taroudant, un cœur safran. Classique, chaleureuse, immédiatement marocaine.</p></div>
       </div>
       <div class="piste revele" data-delai="1">
         <div class="piste__plaques">
@@ -690,7 +693,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="motifs">
       <div class="motif-carte revele"><div class="motif-carte__panneau" data-panneau="khatam" data-angle="45" data-echelle="34" data-epaisseur=".11" data-couleurs="#F6F0E6,#1F5A8C,#E2A13B,#FFFBF5"></div><div class="motif-carte__texte"><b>Khatam</b><p>L'étoile à huit branches et sa croix, motif fondateur du zellige. Pour les fonds de l'en-tête et des grands titres.</p></div></div>
       <div class="motif-carte revele" data-delai="1"><div class="motif-carte__panneau" data-panneau="rosace" data-angle="72" data-echelle="22" data-epaisseur=".09" data-couleurs="#0E2F4F,#E2A13B,#B4532F,#F6F0E6"></div><div class="motif-carte__texte"><b>Rosace</b><p>Étoiles à douze branches, le motif des grandes fontaines. Pour la newsletter, les podcasts, les pages spéciales.</p></div></div>
-      <div class="motif-carte revele" data-delai="2"><div class="motif-carte__panneau motif-carte__panneau--tiznit"></div><div class="motif-carte__texte"><b>Tiznit</b><p>Losanges et chevrons des tapis et des bijoux d'argent amazighs. En frise sous l'en-tête et en pied de page.</p></div></div>
+      <div class="motif-carte revele" data-delai="2"><div class="motif-carte__panneau motif-carte__panneau--tiznit"></div><div class="motif-carte__texte"><b>Tiznit <em class="retenu retenu--essai">À l'essai</em></b><p>Losanges et chevrons des tapis et des bijoux d'argent amazighs. En frise sous l'en-tête et en pied de page.</p></div></div>
     </div>
     <div class="textures">
       <div class="texture revele"><div class="texture__demo texture__demo--mouch motif motif--moucharabieh"></div><p><b>Moucharabieh</b> · trame de bois tourné pour les en-têtes vitrés et les survols.</p></div>
@@ -879,16 +882,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <div class="container">
     <div class="da-tete">
       <span class="da-num">✓</span>
-      <div><span class="kicker">Avant l'étape 2</span><h2 class="h1">Ce qu'il faut choisir</h2></div>
-      <p>Dès ces choix faits, la page d'accueil complète est construite en français, en arabe et en anglais, sur mobile et sur ordinateur.</p>
+      <div><span class="kicker">Validé le 27 novembre 2026</span><h2 class="h1">Les choix retenus</h2></div>
+      <p>La page d'accueil complète (étape 2) applique ces choix, en français, en arabe et en anglais, sur mobile et sur ordinateur.</p>
     </div>
     <div class="valider">
-      <div class="choix revele"><b>1 · La page d'accueil</b><p>Variante <strong>A « Fenêtre »</strong> ou <strong>B « Horizon »</strong>. Possible aussi : B pour l'accueil, A pour les pages de rubrique.</p></div>
-      <div class="choix revele" data-delai="1"><b>2 · Le logo</b><p>Piste <strong>1 Khatam</strong>, <strong>2 Fenêtre</strong> ou <strong>3 Ogive</strong>, et le nom : « Azul » est provisoire.</p></div>
-      <div class="choix revele" data-delai="2"><b>3 · Couleurs et thème sombre</b><p>La palette convient-elle ? Le thème sombre est-il souhaité dès le lancement ?</p></div>
-      <div class="choix revele"><b>4 · Typographie</b><p>Fraunces (serif) pour les titres latins, ou une linéale plus sobre ?</p></div>
-      <div class="choix revele" data-delai="1"><b>5 · Présence des motifs</b><p>Discrète (proposée), plus marquée, ou réservée à quelques pages ?</p></div>
-      <div class="choix revele" data-delai="2"><b>6 · La région</b><p>Tout le Souss-Massa, ou Agadir et sa côte ? Les exemples suivent cette hypothèse.</p></div>
+      <div class="choix choix--retenu revele"><b>1 · La page d'accueil</b><p>Retenue : <strong>variante A « Fenêtre »</strong>.</p></div>
+      <div class="choix choix--retenu revele" data-delai="1"><b>2 · Le logo</b><p>Retenue : <strong>piste 1, l'étoile khatam</strong>. Le nom « Azul » reste provisoire.</p></div>
+      <div class="choix choix--retenu revele" data-delai="2"><b>3 · Couleurs et thème sombre</b><p>Retenues telles quelles, <strong>thème sombre compris</strong>.</p></div>
+      <div class="choix choix--retenu revele"><b>4 · Typographie</b><p>Retenue telle quelle : <strong>Fraunces et Inter</strong>, <strong>El Messiri et IBM Plex Sans Arabic</strong>.</p></div>
+      <div class="choix choix--retenu revele" data-delai="1"><b>5 · Motif principal</b><p>À l'essai : <strong>Tiznit</strong> (losanges amazighs). Un seul réglage permet de passer au khatam ou à la rosace.</p></div>
+      <div class="choix choix--retenu revele" data-delai="2"><b>6 · La région</b><p><strong>Tout le Souss-Massa</strong> : six préfectures et provinces, d'Agadir à Tata.</p></div>
     </div>
   </div>
 </section>

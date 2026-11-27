@@ -85,6 +85,7 @@ html[lang="ar"] .sans-ar .badge--repli,html[lang="en"] .sans-en .badge--repli{di
 .recherche__tete{display:flex;align-items:center;gap:14px;padding:10px 10px 10px 20px;padding-inline:20px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line-2);box-shadow:var(--ombre-2)}
 .recherche__tete>.ico{width:24px;height:24px;color:var(--ink-3)}
 .recherche__tete input{flex:1;min-width:0;width:0;height:52px;border:0;background:none;outline:none;font-family:var(--f-titre);font-size:calc(clamp(20px,2.4vw,28px) * var(--k-titre))}
+.recherche__tete input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 .recherche__corps{display:grid;gap:14px}
 .recherche__liste{display:grid;gap:4px}
 .recherche__liste a{display:flex;align-items:center;gap:14px;padding:10px;border-radius:16px;transition:background-color .2s}

@@ -1,0 +1,22 @@
+[
+ {"nom": "01-accueil", "selecteur": "haut", "largeur": 1440, "hauteur": 900, "langue": "fr", "theme": "light"},
+ {"nom": "02-fil-et-meteo", "selecteur": "#fil", "decalage": -96, "largeur": 1440, "hauteur": 900, "langue": "fr", "theme": "light"},
+ {"nom": "03-economie", "selecteur": "#economie", "decalage": -96, "largeur": 1440, "hauteur": 900, "langue": "fr", "theme": "light"},
+ {"nom": "04-culture", "selecteur": "#culture", "decalage": -96, "largeur": 1440, "hauteur": 900, "langue": "fr", "theme": "light"},
+ {"nom": "05-videos", "selecteur": "#videos", "decalage": -40, "largeur": 1440, "hauteur": 900, "langue": "fr", "theme": "light"},
+ {"nom": "06-podcasts", "selecteur": "#podcasts", "decalage": -96, "largeur": 1440, "hauteur": 900, "langue": "fr", "theme": "light"},
+ {"nom": "07-decouvrir-carte", "selecteur": "#decouvrir", "decalage": -96, "largeur": 1440, "hauteur": 900, "langue": "fr", "theme": "light", "actions": [{"type": "clic", "cible": "[data-province=\"tiznit\"]"}]},
+ {"nom": "08-agenda", "selecteur": "#agenda", "decalage": -96, "largeur": 1440, "hauteur": 900, "langue": "fr", "theme": "light"},
+ {"nom": "09-visages-du-souss", "selecteur": "#visages", "decalage": -40, "largeur": 1440, "hauteur": 900, "langue": "fr", "theme": "light"},
+ {"nom": "10-newsletter-et-pied", "selecteur": "#lettre", "decalage": -40, "largeur": 1440, "hauteur": 900, "langue": "fr", "theme": "light"},
+ {"nom": "11-accueil-arabe", "selecteur": "haut", "largeur": 1440, "hauteur": 900, "langue": "ar", "theme": "light"},
+ {"nom": "12-fil-arabe", "selecteur": "#fil", "decalage": -96, "largeur": 1440, "hauteur": 900, "langue": "ar", "theme": "light"},
+ {"nom": "13-accueil-anglais", "selecteur": "haut", "largeur": 1440, "hauteur": 900, "langue": "en", "theme": "light"},
+ {"nom": "14-accueil-sombre", "selecteur": "haut", "largeur": 1440, "hauteur": 900, "langue": "fr", "theme": "dark"},
+ {"nom": "15-mega-menu", "selecteur": "haut", "largeur": 1440, "hauteur": 900, "langue": "fr", "theme": "light", "actions": [{"type": "survol", "cible": "[data-mega=\"culture\"]", "attente": 600}]},
+ {"nom": "16-recherche", "selecteur": "haut", "largeur": 1440, "hauteur": 900, "langue": "fr", "theme": "light", "actions": [{"type": "clic", "cible": "[data-ouvrir-recherche]"}, {"type": "saisie", "texte": "argan"}]},
+ {"nom": "17-lecteur-podcast", "selecteur": "#podcasts", "decalage": -96, "largeur": 1440, "hauteur": 900, "langue": "fr", "theme": "light", "actions": [{"type": "clic", "cible": "[data-jouer-episode]", "attente": 1500}]},
+ {"nom": "18-mobile-accueil", "selecteur": "haut", "largeur": 390, "hauteur": 844, "langue": "fr", "theme": "light"},
+ {"nom": "19-mobile-arabe-sombre", "selecteur": "haut", "largeur": 390, "hauteur": 844, "langue": "ar", "theme": "dark"},
+ {"nom": "20-mobile-menu", "selecteur": "haut", "largeur": 390, "hauteur": 844, "langue": "fr", "theme": "light", "actions": [{"type": "clic", "cible": "[data-ouvrir-menu]"}]}
+]

@@ -132,7 +132,7 @@
       }
       const res = index().filter((r) => normaliser(r.titre).includes(q)).slice(0, 12);
       zone.innerHTML = res.length
-        ? `<p class="note"><bdi>${res.length}</bdi> ${G.esc(val('resultats_n'))}</p><ul class="recherche__liste">${res.map((r) => `<li><a href="${r.lien}">${r.img ? `<img src="assets/img/${r.img}.webp" alt="" width="64" height="64" loading="lazy">` : `<span class="recherche__puce">${G.ico({ t_podcast: 'micro', t_agenda: 'calendrier', t_video: 'video' }[r.type] || 'journal')}</span>`}<span><span class="note">${G.esc(val(r.type))}</span><b>${G.esc(r.titre)}</b></span></a></li>`).join('')}</ul>`
+        ? `<p class="note"><bdi>${res.length}</bdi> ${G.esc(val('resultats_n'))}</p><ul class="recherche__liste">${res.map((r) => `<li><a href="${r.lien}">${r.img ? `<img src="${G.IMG(G.variante(r.img))}" alt="" width="64" height="64" loading="lazy">` : `<span class="recherche__puce">${G.ico({ t_podcast: 'micro', t_agenda: 'calendrier', t_video: 'video' }[r.type] || 'journal')}</span>`}<span><span class="note">${G.esc(val(r.type))}</span><b>${G.esc(r.titre)}</b></span></a></li>`).join('')}</ul>`
         : `<p class="recherche__vide">${G.esc(val('recherche_vide'))}</p>`;
     };
     const f = fenetre(el, '[data-ouvrir-recherche]', '[data-fermer-recherche]', () => { champ.value = ''; afficher(); setTimeout(() => champ.focus(), 30); });

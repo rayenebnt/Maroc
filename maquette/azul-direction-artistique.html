@@ -168,6 +168,7 @@ body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;ba
 .motif--rosace{--motif:var(--m-rosace);--motif-taille:150px}
 .motif--tiznit{--motif:var(--m-tiznit);--motif-taille:48px}
 .motif--moucharabieh{--motif:var(--m-moucharabieh);--motif-taille:20px}
+.motif--principal{--motif:var(--m-principal);--motif-taille:var(--m-principal-taille,48px)}
 .frise{height:12px;background:var(--frise-couleur,var(--accent));-webkit-mask:var(--m-frise) 0 50%/auto 100% repeat-x;mask:var(--m-frise) 0 50%/auto 100% repeat-x;opacity:.9}
 
 /* ---------- Typographie ---------- */
@@ -359,7 +360,7 @@ body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;ba
 .utile__item{display:inline-flex;align-items:center;gap:6px}
 .utile__item b{color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
 .utile__item svg{width:16px;height:16px}
-.barre .container{display:flex;align-items:center;gap:28px;height:78px}
+.barre > .container{display:flex;align-items:center;gap:28px;height:78px}
 .nav{display:flex;align-items:center;gap:2px;margin-inline-start:6px}
 .nav a{position:relative;padding:10px 12px;border-radius:999px;font-weight:600;font-size:calc(15px * var(--k));color:var(--ink-2);transition:color .25s,background-color .25s;white-space:nowrap}
 .nav a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
@@ -379,8 +380,8 @@ body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;ba
 .entete--sur-image .langues button{color:rgba(255,255,255,.8)}
 .entete--sur-image .langues button[aria-pressed="true"]{background:#fff;color:var(--encre)}
 @media (max-width:1180px){.nav,.utile__liens{display:none}.burger{display:inline-grid}}
-@media (max-width:420px){.barre .container{gap:10px}.barre__actions{gap:6px}.barre .langues button{min-width:30px;padding-inline:6px}.barre .logo__embleme{width:38px;height:38px}.barre .logo__latin{font-size:26px}.barre .logo{gap:9px}}
-@media (max-width:720px){.utile__meteo,.utile__langues-bis{display:none}.recherche-btn span,.recherche-btn kbd{display:none}.recherche-btn{width:42px;padding:0;justify-content:center}.barre .container{height:66px;gap:14px}}
+@media (max-width:420px){.barre > .container{gap:10px}.barre__actions{gap:6px}.barre .langues button{min-width:30px;padding-inline:6px}.barre .logo__embleme{width:38px;height:38px}.barre .logo__latin{font-size:26px}.barre .logo{gap:9px}}
+@media (max-width:720px){.utile__meteo,.utile__langues-bis{display:none}.recherche-btn span,.recherche-btn kbd{display:none}.recherche-btn{width:42px;padding:0;justify-content:center}.barre > .container{height:66px;gap:14px}}
 
 /* ---------- Logo ---------- */
 .logo{display:inline-flex;align-items:center;gap:12px;color:var(--ink);flex-shrink:0}
@@ -692,6 +693,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .choix b{display:block;font-family:var(--f-titre);font-weight:600;font-size:19px;margin-block-end:8px}
 .choix p{font-size:14px;color:var(--ink-2);line-height:1.55}
 .choix p strong{color:var(--ink)}
+.choix--retenu{border-color:color-mix(in srgb,var(--argan) 45%,transparent);background:color-mix(in srgb,var(--argan) 7%,var(--surface))}
+.retenu{display:inline-flex;align-items:center;gap:6px;height:24px;padding-inline:10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--argan);color:#fff;vertical-align:middle;margin-inline-start:10px}
+.retenu--essai{background:var(--safran);color:var(--encre)}
 @media (max-width:900px){.valider{grid-template-columns:1fr}}
 .pied{padding-block:36px 48px;border-block-start:1px solid var(--line);font-size:13px;color:var(--ink-3)}
 .pied .container{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
@@ -787,7 +791,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <p>Les deux variantes racontent les trois mêmes « unes », pour comparer à contenu égal. Elles défilent seules (barre de progression), se mettent en pause au survol et changent de langue avec le sélecteur en haut de la planche : passez en <b lang="ar">ع</b> pour voir la mise en page basculer de droite à gauche.</p>
     </div>
     <div class="variante-tete">
-      <div><div class="etiquette">Variante A</div><h3>« Fenêtre » <span>éditoriale et lumineuse</span></h3></div>
+      <div><div class="etiquette">Variante A</div><h3>« Fenêtre » <span>éditoriale et lumineuse</span><em class="retenu">Retenue</em></h3></div>
       <p>Esprit magazine : fond sable, grande typographie, la photo dans un arc brisé (la porte marocaine) cerné d'un filet safran, une rosace qui tourne très lentement derrière. Calme, élégante, très lisible.</p>
     </div>
   </div>
@@ -970,7 +974,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           <div class="plaque plaque--nuit"><span class="logo"><svg class="logo__embleme" aria-hidden="true" style="--em1:#E27D56;--em3:#0B1220"><use href="#em-khatam"/></svg><span class="logo__noms"><span class="logo__latin">Azul</span><span class="logo__autres"><span lang="ar">أزول</span><i></i><span lang="zgh-Tfng">ⴰⵣⵓⵍ</span></span></span></span></div>
         </div>
         <div class="piste__favicons"><svg width="48" height="48" aria-hidden="true" style="background:#F6F0E6"><use href="#em-khatam" x="7" y="6" width="35" height="36"/></svg><svg width="32" height="32" aria-hidden="true" style="background:#0B1220;--em1:#E27D56;--em3:#0B1220"><use href="#em-khatam" x="4" y="4" width="23" height="24"/></svg><svg width="20" height="20" aria-hidden="true"><use href="#em-khatam" x="3" y="2" width="14" height="15"/></svg><span class="note">favicon, application</span></div>
-        <div><span class="kicker">Piste 1</span><h3>Khatam, l'étoile</h3><p>L'étoile à huit branches du zellige (deux carrés entrelacés) en terre de Taroudant, un cœur safran. Classique, chaleureuse, immédiatement marocaine.</p></div>
+        <div><span class="kicker">Piste 1</span><h3>Khatam, l'étoile <em class="retenu">Retenue</em></h3><p>L'étoile à huit branches du zellige (deux carrés entrelacés) en terre de Taroudant, un cœur safran. Classique, chaleureuse, immédiatement marocaine.</p></div>
       </div>
       <div class="piste revele" data-delai="1">
         <div class="piste__plaques">
@@ -1100,7 +1104,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="motifs">
       <div class="motif-carte revele"><div class="motif-carte__panneau" data-panneau="khatam" data-angle="45" data-echelle="34" data-epaisseur=".11" data-couleurs="#F6F0E6,#1F5A8C,#E2A13B,#FFFBF5"></div><div class="motif-carte__texte"><b>Khatam</b><p>L'étoile à huit branches et sa croix, motif fondateur du zellige. Pour les fonds de l'en-tête et des grands titres.</p></div></div>
       <div class="motif-carte revele" data-delai="1"><div class="motif-carte__panneau" data-panneau="rosace" data-angle="72" data-echelle="22" data-epaisseur=".09" data-couleurs="#0E2F4F,#E2A13B,#B4532F,#F6F0E6"></div><div class="motif-carte__texte"><b>Rosace</b><p>Étoiles à douze branches, le motif des grandes fontaines. Pour la newsletter, les podcasts, les pages spéciales.</p></div></div>
-      <div class="motif-carte revele" data-delai="2"><div class="motif-carte__panneau motif-carte__panneau--tiznit"></div><div class="motif-carte__texte"><b>Tiznit</b><p>Losanges et chevrons des tapis et des bijoux d'argent amazighs. En frise sous l'en-tête et en pied de page.</p></div></div>
+      <div class="motif-carte revele" data-delai="2"><div class="motif-carte__panneau motif-carte__panneau--tiznit"></div><div class="motif-carte__texte"><b>Tiznit <em class="retenu retenu--essai">À l'essai</em></b><p>Losanges et chevrons des tapis et des bijoux d'argent amazighs. En frise sous l'en-tête et en pied de page.</p></div></div>
     </div>
     <div class="textures">
       <div class="texture revele"><div class="texture__demo texture__demo--mouch motif motif--moucharabieh"></div><p><b>Moucharabieh</b> · trame de bois tourné pour les en-têtes vitrés et les survols.</p></div>
@@ -1289,16 +1293,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <div class="container">
     <div class="da-tete">
       <span class="da-num">✓</span>
-      <div><span class="kicker">Avant l'étape 2</span><h2 class="h1">Ce qu'il faut choisir</h2></div>
-      <p>Dès ces choix faits, la page d'accueil complète est construite en français, en arabe et en anglais, sur mobile et sur ordinateur.</p>
+      <div><span class="kicker">Validé le 27 novembre 2026</span><h2 class="h1">Les choix retenus</h2></div>
+      <p>La page d'accueil complète (étape 2) applique ces choix, en français, en arabe et en anglais, sur mobile et sur ordinateur.</p>
     </div>
     <div class="valider">
-      <div class="choix revele"><b>1 · La page d'accueil</b><p>Variante <strong>A « Fenêtre »</strong> ou <strong>B « Horizon »</strong>. Possible aussi : B pour l'accueil, A pour les pages de rubrique.</p></div>
-      <div class="choix revele" data-delai="1"><b>2 · Le logo</b><p>Piste <strong>1 Khatam</strong>, <strong>2 Fenêtre</strong> ou <strong>3 Ogive</strong>, et le nom : « Azul » est provisoire.</p></div>
-      <div class="choix revele" data-delai="2"><b>3 · Couleurs et thème sombre</b><p>La palette convient-elle ? Le thème sombre est-il souhaité dès le lancement ?</p></div>
-      <div class="choix revele"><b>4 · Typographie</b><p>Fraunces (serif) pour les titres latins, ou une linéale plus sobre ?</p></div>
-      <div class="choix revele" data-delai="1"><b>5 · Présence des motifs</b><p>Discrète (proposée), plus marquée, ou réservée à quelques pages ?</p></div>
-      <div class="choix revele" data-delai="2"><b>6 · La région</b><p>Tout le Souss-Massa, ou Agadir et sa côte ? Les exemples suivent cette hypothèse.</p></div>
+      <div class="choix choix--retenu revele"><b>1 · La page d'accueil</b><p>Retenue : <strong>variante A « Fenêtre »</strong>.</p></div>
+      <div class="choix choix--retenu revele" data-delai="1"><b>2 · Le logo</b><p>Retenue : <strong>piste 1, l'étoile khatam</strong>. Le nom « Azul » reste provisoire.</p></div>
+      <div class="choix choix--retenu revele" data-delai="2"><b>3 · Couleurs et thème sombre</b><p>Retenues telles quelles, <strong>thème sombre compris</strong>.</p></div>
+      <div class="choix choix--retenu revele"><b>4 · Typographie</b><p>Retenue telle quelle : <strong>Fraunces et Inter</strong>, <strong>El Messiri et IBM Plex Sans Arabic</strong>.</p></div>
+      <div class="choix choix--retenu revele" data-delai="1"><b>5 · Motif principal</b><p>À l'essai : <strong>Tiznit</strong> (losanges amazighs). Un seul réglage permet de passer au khatam ou à la rosace.</p></div>
+      <div class="choix choix--retenu revele" data-delai="2"><b>6 · La région</b><p><strong>Tout le Souss-Massa</strong> : six préfectures et provinces, d'Agadir à Tata.</p></div>
     </div>
   </div>
 </section>
@@ -1527,7 +1531,37 @@ window.TEXTES = {
     } else {
       d += 'M0 1.5L6 4.5L12 1.5L18 4.5L24 1.5L30 4.5L36 1.5L42 4.5L48 1.5M0 22.5L6 19.5L12 22.5L18 19.5L24 22.5L30 19.5L36 22.5L42 19.5L48 22.5';
     }
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d="${d}" fill="none" stroke="${c}" stroke-width="${e}" stroke-linejoin="miter"/><path d="${pleins}" fill="${c}"/></svg>`;
+    const fond = o.fond ? `<rect width="${w}" height="${h}" fill="${o.fond}"/>` : '';
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${fond}<path d="${d}" fill="none" stroke="${c}" stroke-width="${e}" stroke-linejoin="miter"/><path d="${pleins}" fill="${o.plein || c}"/></svg>`;
+  }
+
+  /* Médaillon « Tiznit » : losanges emboîtés, bande en zigzag et chevrons, comme un bijou ou un tapis amazigh.
+   * Chaque tracé peut « se dessiner » (pathLength = 1). */
+  function medaillonTiznit(o = {}) {
+    const S = 400, c = S / 2, e = o.epaisseur || 1.2;
+    const los = (r) => `M${c} ${c - r}L${c + r} ${c}L${c} ${c + r}L${c - r} ${c}Z`;
+    // bande en zigzag entre deux losanges (rayons r1 > r2), n dents par côté
+    const zigzag = (r1, r2, n) => {
+      const pts = [];
+      const coins = [[c, c - 1], [c + 1, c], [c, c + 1], [c - 1, c]];
+      for (let k = 0; k < 4; k++) {
+        const [ax, ay] = coins[k], [bx, by] = coins[(k + 1) % 4];
+        for (let i = 0; i < n * 2; i++) {
+          const t = i / (n * 2), r = i % 2 ? r2 : r1;
+          pts.push([c + ((ax - c) + ((bx - c) - (ax - c)) * t) * r, c + ((ay - c) + ((by - c) - (ay - c)) * t) * r]);
+        }
+      }
+      return 'M' + pts.map((p) => f(p[0]) + ' ' + f(p[1])).join('L') + 'Z';
+    };
+    const chevrons = [[c, 6, 0, 1], [S - 6, c, -1, 0], [c, S - 6, 0, -1], [6, c, 1, 0]].map(([x, y, dx, dy]) => {
+      const p = dx ? [[x, y - 16], [x + dx * 14, y], [x, y + 16]] : [[x - 16, y], [x, y + dy * 14], [x + 16, y]];
+      return 'M' + p.map((q) => f(q[0]) + ' ' + f(q[1])).join('L');
+    }).join('');
+    const traces = [los(186), los(170), zigzag(170, 142, 7), los(142), los(108), zigzag(108, 86, 5), los(86), los(52), chevrons];
+    const paths = traces.map((d, i) => `<path pathLength="1" class="trace" d="${d}"${i === 7 ? ' fill="currentColor" fill-opacity=".14"' : ''}/>`).join('');
+    const point = (x, y, r = 7) => `M${f(x)} ${f(y - r)}L${f(x + r)} ${f(y)}L${f(x)} ${f(y + r)}L${f(x - r)} ${f(y)}Z`;
+    const pleins = [los(18), point(c, c - 125), point(c + 125, c), point(c, c + 125), point(c - 125, c)].join('');
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S} ${S}" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="${e}" stroke-linejoin="miter">${paths}</g><path d="${pleins}" fill="currentColor"/></svg>`;
   }
 
   /* « Moucharabieh » : barreaux et perles de bois tourné. */
@@ -1564,7 +1598,7 @@ window.TEXTES = {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${taille} ${taille}" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="${c}" cy="${c}" r="${c - 1}"/></clipPath></defs><g clip-path="url(#${id})" fill="none" stroke="currentColor" stroke-width="${o.epaisseur || 1.2}" stroke-linejoin="round">${paths}</g><circle cx="${c}" cy="${c}" r="${c - 1}" fill="none" stroke="currentColor" stroke-width="${o.epaisseur || 1.2}" pathLength="1" class="trace"/></svg>`;
   }
 
-  global.Motifs = { hankin, khatam, rosace, tuile, tiznit, moucharabieh, tadelakt, uri, medaillon };
+  global.Motifs = { hankin, khatam, rosace, tuile, tiznit, moucharabieh, tadelakt, uri, medaillon, medaillonTiznit };
 })(window);
 
 </script>
@@ -1605,6 +1639,11 @@ window.TEXTES = {
   }
 
   /* ---------- Motifs : variables CSS (masques) ---------- */
+  // Motif principal du site, choisi par le client : <html data-motif="tiznit|khatam|rosace"> (Tiznit par défaut).
+  function motifPrincipal() {
+    const m = doc.dataset.motif;
+    return ['tiznit', 'khatam', 'rosace'].includes(m) ? m : 'tiznit';
+  }
   function initMotifs() {
     if (!window.Motifs) return;
     const M = window.Motifs, s = doc.style;
@@ -1615,15 +1654,27 @@ window.TEXTES = {
     s.setProperty('--m-moucharabieh', M.uri(M.moucharabieh({ trait: '#000', pas: 20 })));
     s.setProperty('--m-tadelakt', M.uri(M.tadelakt(false)));
     s.setProperty('--m-tadelakt-clair', M.uri(M.tadelakt(true)));
-    // médaillons qui se dessinent : <div data-medaillon="rosace|khatam" data-rayon="4.2">
+    const principal = motifPrincipal();
+    s.setProperty('--m-principal', `var(--m-${principal})`);
+    s.setProperty('--m-principal-taille', { tiznit: '48px', khatam: '92px', rosace: '150px' }[principal]);
+    // médaillons qui se dessinent : <div data-medaillon="principal|tiznit|rosace|khatam" data-rayon="4.2">
     $$('[data-medaillon]').forEach((el) => {
-      el.innerHTML = M.medaillon(el.dataset.medaillon, +(el.dataset.rayon || 4.2), { taille: 400, epaisseur: +(el.dataset.epaisseur || 1.1) });
+      let type = el.dataset.medaillon;
+      if (type === 'principal') type = principal;
+      el.innerHTML = type === 'tiznit'
+        ? M.medaillonTiznit({ epaisseur: +(el.dataset.epaisseur || 1.1) })
+        : M.medaillon(type, +(el.dataset.rayon || 4.2), { taille: 400, epaisseur: +(el.dataset.epaisseur || 1.1) });
       el.setAttribute('data-trace', '');
     });
     // panneaux colorés inline : <div data-panneau="khatam|rosace" data-couleurs="fond,grandes,petites,trait">
     $$('[data-panneau]').forEach((el) => {
       const [fond, grandes, petites, trait] = (el.dataset.couleurs || '').split(',');
-      const type = el.dataset.panneau;
+      const type = el.dataset.panneau === 'principal' ? principal : el.dataset.panneau;
+      if (type === 'tiznit') {
+        el.style.backgroundImage = M.uri(M.tiznit({ fond, trait: grandes, plein: petites, epaisseur: 1.7 }));
+        el.style.backgroundSize = `${+(el.dataset.echelle || 48)}px`;
+        return;
+      }
       const geo = type === 'rosace' ? M.rosace(+(el.dataset.angle || 72)) : M.khatam(+(el.dataset.angle || 45));
       const svg = M.tuile(geo, { fond, grandes, petites, trait, epaisseur: +(el.dataset.epaisseur || 0.09), echelle: +(el.dataset.echelle || 30) });
       el.style.backgroundImage = M.uri(svg);
@@ -1717,8 +1768,11 @@ window.TEXTES = {
       z.setAttribute('lang', lang);
       z.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
       $$('[data-t]', z).forEach((el) => {
-        const v = texte(el.dataset.t, lang);
+        const cle = el.dataset.t, repli = !(cle in (T()[lang] || {})) && lang !== 'fr';
+        const v = texte(cle, lang);
         if (/<[a-z]/i.test(v)) el.innerHTML = v; else el.textContent = v;
+        if (repli) { el.setAttribute('lang', 'fr'); el.setAttribute('dir', 'ltr'); el.dataset.repli = '1'; }
+        else if (el.dataset.repli) { el.removeAttribute('lang'); el.removeAttribute('dir'); delete el.dataset.repli; }
       });
       $$('[data-t-attr]', z).forEach((el) => el.dataset.tAttr.split(';').forEach((paire) => {
         const [attr, cle] = paire.split(':');
@@ -1731,6 +1785,7 @@ window.TEXTES = {
     majDates();
     $$('[data-prieres]').forEach(majPrieres);
     $$('[data-lecteur]').forEach((l) => l._maj && l._maj());
+    document.dispatchEvent(new CustomEvent('azul:langue', { detail: { lang } }));
   }
   function initLangues() {
     $$('[data-langue]').forEach((b) => b.addEventListener('click', () => appliquerLangue(b.dataset.langue)));
@@ -1832,7 +1887,7 @@ window.TEXTES = {
   function fmt(s) { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
   function initLecteurs() {
     $$('[data-lecteur]').forEach((l) => {
-      const duree = +(l.dataset.duree || 1800);
+      let duree = +(l.dataset.duree || 1800);
       let t = +(l.dataset.position || 0), vitesse = 1, minuterie = null;
       const onde = $('.lecteur__onde', l), barres = [];
       if (onde && !onde.children.length) {
@@ -1859,10 +1914,14 @@ window.TEXTES = {
       l._maj = maj;
       const stop = () => { clearInterval(minuterie); minuterie = null; l.classList.remove('is-lecture'); maj(); };
       const jouer = () => {
+        if (minuterie) return;
         l.classList.add('is-lecture');
         minuterie = setInterval(() => { if (document.hidden) return; t = Math.min(duree, t + 0.25 * vitesse); if (t >= duree) stop(); maj(); }, 250);
         maj();
       };
+      l._jouer = jouer;
+      l._stop = stop;
+      l._charger = (d, pos = 0) => { stop(); duree = d; t = pos; maj(); };
       $('.lecteur__play', l)?.addEventListener('click', () => (minuterie ? stop() : jouer()));
       $('[data-recul]', l)?.addEventListener('click', () => { t = Math.max(0, t - 15); maj(); });
       $('[data-avance]', l)?.addEventListener('click', () => { t = Math.min(duree, t + 15); maj(); });
@@ -1907,7 +1966,8 @@ window.TEXTES = {
     typoFr(document.body);
     doc.classList.add('js-pret');
   }
-  window.Azul = { arcPath, initArcs, appliquerLangue, contraste, texte, typoFr };
+  window.Azul = { arcPath, initArcs, appliquerLangue, contraste, texte, typoFr, memo, zoneLangue, motifPrincipal,
+    langue: () => (doc.getAttribute('lang') || 'fr').slice(0, 2) };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
