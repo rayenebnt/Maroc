@@ -10,7 +10,9 @@ body{font-size:calc(16px * var(--k))}
 [hidden]{display:none !important}
 
 /* ---------- En-tête : la barre utilitaire défile, la barre principale reste ---------- */
-.site-entete{position:sticky;top:-39px;z-index:60;background:var(--bg);transition:transform .45s var(--ease),background-color .3s,box-shadow .3s}
+.site-entete{position:sticky;top:calc(env(safe-area-inset-top,0px) - 39px);z-index:60;background:var(--bg);transition:transform .45s var(--ease),background-color .3s,box-shadow .3s}
+/* bande sous la barre d'état des téléphones (encoche) : rien ne défile dessous */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:61;background:var(--bg)}
 .site-entete.est-vitree{background:var(--verre);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:0 1px 0 var(--line)}
 .site-entete.est-cachee{transform:translateY(-100%)}
 .site-entete .barre{position:relative}
@@ -79,7 +81,7 @@ html[lang="ar"] .sans-ar .badge--repli,html[lang="en"] .sans-en .badge--repli{di
 @media (max-width:720px){.pub--banniere .pub__zone{max-width:320px;aspect-ratio:320/100;font-size:14px;gap:10px}.pub--banniere .pub__zone .btn{display:none}.pub--banniere .pub__format::after{content:"320 × 100"}}
 
 /* ---------- Recherche plein écran ---------- */
-.recherche{position:fixed;inset:0;z-index:120;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);overflow-y:auto;padding-block:max(6vh,24px) 40px;animation:fondu .25s var(--ease-out)}
+.recherche{position:fixed;inset:0;z-index:120;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);overflow-y:auto;padding-block:calc(max(6vh,24px) + env(safe-area-inset-top,0px)) calc(40px + env(safe-area-inset-bottom,0px));animation:fondu .25s var(--ease-out)}
 @keyframes fondu{from{opacity:0}to{opacity:1}}
 .recherche__boite{max-width:860px;display:grid;gap:26px}
 .recherche__tete{display:flex;align-items:center;gap:14px;padding:10px 10px 10px 20px;padding-inline:20px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line-2);box-shadow:var(--ombre-2)}
