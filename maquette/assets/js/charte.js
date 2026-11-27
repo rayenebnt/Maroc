@@ -34,6 +34,11 @@
   }
 
   /* ---------- Motifs : variables CSS (masques) ---------- */
+  // Motif principal du site, choisi par le client : <html data-motif="tiznit|khatam|rosace"> (Tiznit par défaut).
+  function motifPrincipal() {
+    const m = doc.dataset.motif;
+    return ['tiznit', 'khatam', 'rosace'].includes(m) ? m : 'tiznit';
+  }
   function initMotifs() {
     if (!window.Motifs) return;
     const M = window.Motifs, s = doc.style;
@@ -44,15 +49,27 @@
     s.setProperty('--m-moucharabieh', M.uri(M.moucharabieh({ trait: '#000', pas: 20 })));
     s.setProperty('--m-tadelakt', M.uri(M.tadelakt(false)));
     s.setProperty('--m-tadelakt-clair', M.uri(M.tadelakt(true)));
-    // médaillons qui se dessinent : <div data-medaillon="rosace|khatam" data-rayon="4.2">
+    const principal = motifPrincipal();
+    s.setProperty('--m-principal', `var(--m-${principal})`);
+    s.setProperty('--m-principal-taille', { tiznit: '48px', khatam: '92px', rosace: '150px' }[principal]);
+    // médaillons qui se dessinent : <div data-medaillon="principal|tiznit|rosace|khatam" data-rayon="4.2">
     $$('[data-medaillon]').forEach((el) => {
-      el.innerHTML = M.medaillon(el.dataset.medaillon, +(el.dataset.rayon || 4.2), { taille: 400, epaisseur: +(el.dataset.epaisseur || 1.1) });
+      let type = el.dataset.medaillon;
+      if (type === 'principal') type = principal;
+      el.innerHTML = type === 'tiznit'
+        ? M.medaillonTiznit({ epaisseur: +(el.dataset.epaisseur || 1.1) })
+        : M.medaillon(type, +(el.dataset.rayon || 4.2), { taille: 400, epaisseur: +(el.dataset.epaisseur || 1.1) });
       el.setAttribute('data-trace', '');
     });
     // panneaux colorés inline : <div data-panneau="khatam|rosace" data-couleurs="fond,grandes,petites,trait">
     $$('[data-panneau]').forEach((el) => {
       const [fond, grandes, petites, trait] = (el.dataset.couleurs || '').split(',');
-      const type = el.dataset.panneau;
+      const type = el.dataset.panneau === 'principal' ? principal : el.dataset.panneau;
+      if (type === 'tiznit') {
+        el.style.backgroundImage = M.uri(M.tiznit({ fond, trait: grandes, plein: petites, epaisseur: 1.7 }));
+        el.style.backgroundSize = `${+(el.dataset.echelle || 48)}px`;
+        return;
+      }
       const geo = type === 'rosace' ? M.rosace(+(el.dataset.angle || 72)) : M.khatam(+(el.dataset.angle || 45));
       const svg = M.tuile(geo, { fond, grandes, petites, trait, epaisseur: +(el.dataset.epaisseur || 0.09), echelle: +(el.dataset.echelle || 30) });
       el.style.backgroundImage = M.uri(svg);
@@ -146,8 +163,11 @@
       z.setAttribute('lang', lang);
       z.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
       $$('[data-t]', z).forEach((el) => {
-        const v = texte(el.dataset.t, lang);
+        const cle = el.dataset.t, repli = !(cle in (T()[lang] || {})) && lang !== 'fr';
+        const v = texte(cle, lang);
         if (/<[a-z]/i.test(v)) el.innerHTML = v; else el.textContent = v;
+        if (repli) { el.setAttribute('lang', 'fr'); el.setAttribute('dir', 'ltr'); el.dataset.repli = '1'; }
+        else if (el.dataset.repli) { el.removeAttribute('lang'); el.removeAttribute('dir'); delete el.dataset.repli; }
       });
       $$('[data-t-attr]', z).forEach((el) => el.dataset.tAttr.split(';').forEach((paire) => {
         const [attr, cle] = paire.split(':');
@@ -160,6 +180,7 @@
     majDates();
     $$('[data-prieres]').forEach(majPrieres);
     $$('[data-lecteur]').forEach((l) => l._maj && l._maj());
+    document.dispatchEvent(new CustomEvent('azul:langue', { detail: { lang } }));
   }
   function initLangues() {
     $$('[data-langue]').forEach((b) => b.addEventListener('click', () => appliquerLangue(b.dataset.langue)));
@@ -261,7 +282,7 @@
   function fmt(s) { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
   function initLecteurs() {
     $$('[data-lecteur]').forEach((l) => {
-      const duree = +(l.dataset.duree || 1800);
+      let duree = +(l.dataset.duree || 1800);
       let t = +(l.dataset.position || 0), vitesse = 1, minuterie = null;
       const onde = $('.lecteur__onde', l), barres = [];
       if (onde && !onde.children.length) {
@@ -288,10 +309,14 @@
       l._maj = maj;
       const stop = () => { clearInterval(minuterie); minuterie = null; l.classList.remove('is-lecture'); maj(); };
       const jouer = () => {
+        if (minuterie) return;
         l.classList.add('is-lecture');
         minuterie = setInterval(() => { if (document.hidden) return; t = Math.min(duree, t + 0.25 * vitesse); if (t >= duree) stop(); maj(); }, 250);
         maj();
       };
+      l._jouer = jouer;
+      l._stop = stop;
+      l._charger = (d, pos = 0) => { stop(); duree = d; t = pos; maj(); };
       $('.lecteur__play', l)?.addEventListener('click', () => (minuterie ? stop() : jouer()));
       $('[data-recul]', l)?.addEventListener('click', () => { t = Math.max(0, t - 15); maj(); });
       $('[data-avance]', l)?.addEventListener('click', () => { t = Math.min(duree, t + 15); maj(); });
@@ -336,6 +361,7 @@
     typoFr(document.body);
     doc.classList.add('js-pret');
   }
-  window.Azul = { arcPath, initArcs, appliquerLangue, contraste, texte, typoFr };
+  window.Azul = { arcPath, initArcs, appliquerLangue, contraste, texte, typoFr, memo, zoneLangue, motifPrincipal,
+    langue: () => (doc.getAttribute('lang') || 'fr').slice(0, 2) };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

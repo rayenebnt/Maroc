@@ -103,7 +103,37 @@
     } else {
       d += 'M0 1.5L6 4.5L12 1.5L18 4.5L24 1.5L30 4.5L36 1.5L42 4.5L48 1.5M0 22.5L6 19.5L12 22.5L18 19.5L24 22.5L30 19.5L36 22.5L42 19.5L48 22.5';
     }
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d="${d}" fill="none" stroke="${c}" stroke-width="${e}" stroke-linejoin="miter"/><path d="${pleins}" fill="${c}"/></svg>`;
+    const fond = o.fond ? `<rect width="${w}" height="${h}" fill="${o.fond}"/>` : '';
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${fond}<path d="${d}" fill="none" stroke="${c}" stroke-width="${e}" stroke-linejoin="miter"/><path d="${pleins}" fill="${o.plein || c}"/></svg>`;
+  }
+
+  /* Médaillon « Tiznit » : losanges emboîtés, bande en zigzag et chevrons, comme un bijou ou un tapis amazigh.
+   * Chaque tracé peut « se dessiner » (pathLength = 1). */
+  function medaillonTiznit(o = {}) {
+    const S = 400, c = S / 2, e = o.epaisseur || 1.2;
+    const los = (r) => `M${c} ${c - r}L${c + r} ${c}L${c} ${c + r}L${c - r} ${c}Z`;
+    // bande en zigzag entre deux losanges (rayons r1 > r2), n dents par côté
+    const zigzag = (r1, r2, n) => {
+      const pts = [];
+      const coins = [[c, c - 1], [c + 1, c], [c, c + 1], [c - 1, c]];
+      for (let k = 0; k < 4; k++) {
+        const [ax, ay] = coins[k], [bx, by] = coins[(k + 1) % 4];
+        for (let i = 0; i < n * 2; i++) {
+          const t = i / (n * 2), r = i % 2 ? r2 : r1;
+          pts.push([c + ((ax - c) + ((bx - c) - (ax - c)) * t) * r, c + ((ay - c) + ((by - c) - (ay - c)) * t) * r]);
+        }
+      }
+      return 'M' + pts.map((p) => f(p[0]) + ' ' + f(p[1])).join('L') + 'Z';
+    };
+    const chevrons = [[c, 6, 0, 1], [S - 6, c, -1, 0], [c, S - 6, 0, -1], [6, c, 1, 0]].map(([x, y, dx, dy]) => {
+      const p = dx ? [[x, y - 16], [x + dx * 14, y], [x, y + 16]] : [[x - 16, y], [x, y + dy * 14], [x + 16, y]];
+      return 'M' + p.map((q) => f(q[0]) + ' ' + f(q[1])).join('L');
+    }).join('');
+    const traces = [los(186), los(170), zigzag(170, 142, 7), los(142), los(108), zigzag(108, 86, 5), los(86), los(52), chevrons];
+    const paths = traces.map((d, i) => `<path pathLength="1" class="trace" d="${d}"${i === 7 ? ' fill="currentColor" fill-opacity=".14"' : ''}/>`).join('');
+    const point = (x, y, r = 7) => `M${f(x)} ${f(y - r)}L${f(x + r)} ${f(y)}L${f(x)} ${f(y + r)}L${f(x - r)} ${f(y)}Z`;
+    const pleins = [los(18), point(c, c - 125), point(c + 125, c), point(c, c + 125), point(c - 125, c)].join('');
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S} ${S}" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="${e}" stroke-linejoin="miter">${paths}</g><path d="${pleins}" fill="currentColor"/></svg>`;
   }
 
   /* « Moucharabieh » : barreaux et perles de bois tourné. */
@@ -140,5 +170,5 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${taille} ${taille}" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="${c}" cy="${c}" r="${c - 1}"/></clipPath></defs><g clip-path="url(#${id})" fill="none" stroke="currentColor" stroke-width="${o.epaisseur || 1.2}" stroke-linejoin="round">${paths}</g><circle cx="${c}" cy="${c}" r="${c - 1}" fill="none" stroke="currentColor" stroke-width="${o.epaisseur || 1.2}" pathLength="1" class="trace"/></svg>`;
   }
 
-  global.Motifs = { hankin, khatam, rosace, tuile, tiznit, moucharabieh, tadelakt, uri, medaillon };
+  global.Motifs = { hankin, khatam, rosace, tuile, tiznit, moucharabieh, tadelakt, uri, medaillon, medaillonTiznit };
 })(window);

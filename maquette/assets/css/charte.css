@@ -158,6 +158,7 @@ body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;ba
 .motif--rosace{--motif:var(--m-rosace);--motif-taille:150px}
 .motif--tiznit{--motif:var(--m-tiznit);--motif-taille:48px}
 .motif--moucharabieh{--motif:var(--m-moucharabieh);--motif-taille:20px}
+.motif--principal{--motif:var(--m-principal);--motif-taille:var(--m-principal-taille,48px)}
 .frise{height:12px;background:var(--frise-couleur,var(--accent));-webkit-mask:var(--m-frise) 0 50%/auto 100% repeat-x;mask:var(--m-frise) 0 50%/auto 100% repeat-x;opacity:.9}
 
 /* ---------- Typographie ---------- */
