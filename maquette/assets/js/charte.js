@@ -118,6 +118,25 @@
     $$('[data-anime]').forEach((e) => io2.observe(e));
   }
 
+  /* ---------- Typographie française : insécables (fine devant ; ! ? », normale devant :) ---------- */
+  function typoFr(racine) {
+    if (!racine) return;
+    const w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, {
+      acceptNode(n) {
+        const p = n.parentElement;
+        if (!p || p.closest('script,style,code,kbd,textarea')) return NodeFilter.FILTER_REJECT;
+        const z = p.closest('[lang]');
+        return z && z.getAttribute('lang').startsWith('fr') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      },
+    });
+    const a = [];
+    for (let n = w.nextNode(); n; n = w.nextNode()) a.push(n);
+    a.forEach((n) => {
+      const t = n.nodeValue.replace(/ :/g, ' :').replace(/ ([;!?»])/g, ' $1').replace(/« /g, '« ');
+      if (t !== n.nodeValue) n.nodeValue = t;
+    });
+  }
+
   /* ---------- Textes et langues ---------- */
   const T = () => window.TEXTES || {};
   function zoneLangue(el) { const z = el.closest('[lang]'); return (z && z.getAttribute('lang').slice(0, 2)) || 'fr'; }
@@ -138,6 +157,7 @@
         if (attr && cle) el.setAttribute(attr.trim(), texte(cle.trim(), lang));
       }));
     });
+    if (lang === 'fr') cibles.forEach(typoFr);
     $$('[data-langue]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.langue === lang)));
     memo.set('azul-langue', lang);
     majDates();
@@ -189,7 +209,7 @@
     const nom = texte(lignes[i].dataset.nom, lang);
     const duree = h ? `${h} ${texte('u_h', lang)} ${String(m).padStart(2, '0')}` : `${m} ${texte('u_min', lang)}`;
     const cible = $('.prieres__compte', w);
-    if (cible) cible.innerHTML = `${texte('priere_prochaine', lang)} : <strong>${nom}</strong> ${texte('dans', lang)} <b><bdi>${duree}</bdi></b>`;
+    if (cible) cible.innerHTML = `${texte('priere_prochaine', lang)}${lang === 'fr' ? '\u00A0:' : ':'} <strong>${nom}</strong> ${texte('dans', lang)} <b><bdi>${duree}</bdi></b>`;
   }
   function initPrieres() {
     const ws = $$('[data-prieres]');
@@ -249,7 +269,7 @@
       const onde = $('.lecteur__onde', l), barres = [];
       if (onde && !onde.children.length) {
         let x = 7;
-        for (let k = 0; k < 64; k++) {
+        for (let k = 0; k < 48; k++) {
           x = (x * 9301 + 49297) % 233280;
           const h = 22 + Math.round((x / 233280) * 70 * (0.55 + 0.45 * Math.sin(k / 5)));
           const b = document.createElement('i'); b.style.setProperty('--h', `${Math.min(100, Math.max(16, h))}%`);
@@ -316,8 +336,9 @@
     initPrieres();
     initLecteurs();
     initContrastes();
+    typoFr(document.body);
     doc.classList.add('js-pret');
   }
-  window.Azul = { arcPath, initArcs, appliquerLangue, contraste, texte };
+  window.Azul = { arcPath, initArcs, appliquerLangue, contraste, texte, typoFr };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

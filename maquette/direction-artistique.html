@@ -16,7 +16,7 @@ body{font-size:16px}
 .da-barre .container{display:flex;align-items:center;gap:20px;height:64px}
 .da-barre .logo__embleme{width:34px;height:34px}
 .da-barre .logo__latin{font-size:24px}
-.da-barre__titre{display:grid;line-height:1.2;font-size:12.5px;color:var(--ink-3);padding-inline-start:18px;border-inline-start:1px solid var(--line)}
+.da-barre__titre{display:grid;white-space:nowrap;line-height:1.2;font-size:12.5px;color:var(--ink-3);padding-inline-start:18px;border-inline-start:1px solid var(--line)}
 .da-barre__titre b{font-size:13.5px;color:var(--ink);font-weight:650}
 .da-barre nav{display:flex;gap:2px;margin-inline-start:auto}
 .da-barre nav a{padding:8px 11px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink-2);transition:background-color .25s,color .25s}
@@ -64,7 +64,8 @@ body{font-size:16px}
 .variante-tete p{max-width:62ch;color:var(--ink-2);font-size:15.5px}
 .etiquette{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-block-end:8px}
 .apercu{position:relative;border-block:1px solid var(--line);background:var(--bg)}
-.apercu__marque{position:absolute;z-index:40;inset-block-start:10px;inset-inline-end:12px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:7px;background:var(--encre);color:var(--sable);pointer-events:none}
+@media (max-width:600px){.apercu__marque{display:none}}
+.apercu__marque{position:absolute;z-index:40;inset-block-end:14px;inset-inline-end:14px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:7px;background:var(--encre);color:var(--sable);pointer-events:none}
 
 .progres{height:2px;border-radius:2px;background:var(--line);overflow:hidden}
 .progres i{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
@@ -85,7 +86,7 @@ body{font-size:16px}
 .ctrl.is-actif .ctrl__titre{color:var(--lien)}
 
 /* Variante A « Fenêtre » */
-.hero-a{position:relative;padding-block:clamp(28px,4vw,56px) 26px;--motif-couleur:var(--accent);--fondu:linear-gradient(90deg,#000 0%,transparent 60%)}
+.hero-a{position:relative;overflow-x:clip;padding-block:clamp(28px,4vw,56px) 26px;--motif-couleur:var(--accent);--fondu:linear-gradient(90deg,#000 0%,transparent 60%)}
 [dir="rtl"] .hero-a{--fondu:linear-gradient(270deg,#000 0%,transparent 60%)}
 .hero-a__grille{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(28px,5vw,80px);align-items:center;min-height:min(68vh,620px)}
 .hero-a__textes{display:grid}
@@ -111,8 +112,8 @@ body{font-size:16px}
 .hero-b__fond img.is-actif{opacity:1;animation:respire 20s var(--ease-in-out) infinite alternate}
 .hero-b__voile{position:absolute;inset:0;z-index:-2;background:linear-gradient(0deg,rgba(11,18,32,.94) 0%,rgba(11,18,32,.6) 34%,rgba(11,18,32,.08) 66%,rgba(11,18,32,.5) 100%),linear-gradient(90deg,rgba(11,18,32,.6) 0%,rgba(11,18,32,0) 62%)}
 [dir="rtl"] .hero-b__voile{background:linear-gradient(0deg,rgba(11,18,32,.94) 0%,rgba(11,18,32,.6) 34%,rgba(11,18,32,.08) 66%,rgba(11,18,32,.5) 100%),linear-gradient(270deg,rgba(11,18,32,.6) 0%,rgba(11,18,32,0) 62%)}
-.hero-b__calli{position:absolute;z-index:-1;inset-inline-end:3vw;inset-block-start:13%;font-family:"El Messiri",serif;font-weight:700;font-size:clamp(150px,26vw,420px);line-height:1;color:transparent;-webkit-text-stroke:1.4px rgba(244,199,107,.62);pointer-events:none;user-select:none;white-space:nowrap}
-.hero-b__calli[lang^="zgh"]{font-family:var(--f-tifinagh);font-weight:400;font-size:clamp(130px,22vw,360px);letter-spacing:.04em}
+.hero-b__calli{position:absolute;z-index:-1;inset-inline-end:2.5vw;inset-block-start:15%;font-family:"El Messiri",serif;font-weight:700;font-size:clamp(130px,18vw,300px);line-height:1;color:transparent;-webkit-text-stroke:1.3px rgba(244,199,107,.5);pointer-events:none;user-select:none;white-space:nowrap}
+.hero-b__calli[lang^="zgh"]{font-family:var(--f-tifinagh);font-weight:400;font-size:clamp(110px,15vw,250px);letter-spacing:.04em}
 [data-lz][lang="ar"] .calli-hors-ar,[data-lz]:not([lang="ar"]) .calli-ar{display:none}
 .hero-b__contenu{margin-block-start:auto;display:grid;padding-block-end:28px}
 .hero-b__slide{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;gap:18px;opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease-out),transform .9s var(--ease-out);pointer-events:none}
@@ -139,7 +140,7 @@ body{font-size:16px}
   .ctrl{grid-template-columns:1fr;padding:8px 6px;gap:8px}
   .ctrl__vignette,.ctrl__titre{display:none}
   .hero-b{min-height:760px}
-  .hero-b__calli{inset-block-start:16%;font-size:clamp(130px,44vw,300px)}
+  .hero-b__calli{inset-block-start:17%;font-size:clamp(110px,36vw,240px)}
 }
 
 /* ---------- Logo ---------- */
@@ -168,8 +169,8 @@ body{font-size:16px}
 .teinte__infos b{font-family:var(--f-titre);font-weight:600;font-size:17px}
 .teinte__infos code{font:600 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink-2)}
 .teinte__infos span{font-size:13px;color:var(--ink-3);line-height:1.45}
-.contraste{display:inline-block;margin-block-start:6px;font-size:11.5px;font-weight:700;padding:3px 7px;border-radius:6px;background:color-mix(in srgb,var(--argan) 14%,transparent);color:var(--nature);width:fit-content}
-.contraste.is-ko{background:color-mix(in srgb,var(--henne) 14%,transparent);color:var(--alerte)}
+.teinte__infos .contraste{display:inline-block;margin-block-start:6px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--nature) 16%,transparent);color:color-mix(in srgb,var(--nature) 70%,var(--ink));width:fit-content}
+.teinte__infos .contraste.is-ko{background:color-mix(in srgb,var(--henne) 14%,transparent);color:color-mix(in srgb,var(--alerte) 75%,var(--ink))}
 @media (max-width:980px){.nuancier{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .themes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-block-start:28px}
 .theme-demo{border-radius:var(--r-xl);padding:26px;border:1px solid var(--line);display:grid;gap:16px;align-content:start}
@@ -180,7 +181,8 @@ body{font-size:16px}
 /* ---------- Typographies ---------- */
 .specimens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .specimen{padding:clamp(20px,2.4vw,30px);border-radius:var(--r-xl);background:var(--surface);border:1px solid var(--line);display:grid;gap:16px;align-content:start}
-.specimen__langue{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase}
+.specimen__langue{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12.5px;font-weight:650;color:var(--ink-3)}
+.specimen>.chip{justify-self:start}
 .specimen .h2{font-size:calc(clamp(28px,2.6vw,38px) * var(--k-titre))}
 .specimen .citation{font-size:calc(22px * var(--k-titre));padding-inline-start:16px;border-inline-start:3px solid var(--safran)}
 @media (max-width:1050px){.specimens{grid-template-columns:1fr}}
@@ -188,7 +190,7 @@ body{font-size:16px}
 .police{padding:20px;border-radius:var(--r-lg);border:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center}
 .police__glyphes{grid-row:span 3;font-size:52px;line-height:1;min-width:78px;text-align:center;color:var(--accent)}
 .police b{font-size:16px}
-.police span{font-size:13px;color:var(--ink-3)}
+.police>span:not(.police__glyphes){font-size:13px;color:var(--ink-3)}
 @media (max-width:980px){.polices{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.polices{grid-template-columns:1fr}}
 .echelle{margin-block-start:28px;border-radius:var(--r-xl);border:1px solid var(--line);overflow:hidden}
@@ -239,7 +241,7 @@ body{font-size:16px}
 
 /* ---------- Composants ---------- */
 .composants{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
-.bloc{grid-column:span 4;padding:22px;border-radius:var(--r-xl);background:var(--surface);border:1px solid var(--line);display:grid;gap:16px;align-content:start}
+.bloc{grid-column:span 4;min-width:0;padding:22px;border-radius:var(--r-xl);background:var(--surface);border:1px solid var(--line);display:grid;gap:16px;align-content:start}
 .bloc--large{grid-column:span 8}
 .bloc--plein{grid-column:1/-1}
 .bloc--nu{background:none;border:0;padding:0}
@@ -248,9 +250,10 @@ body{font-size:16px}
 .cartes-demo{display:grid;grid-template-columns:1.05fr 1.2fr 1fr;gap:22px;align-items:start}
 .cartes-demo .carte--une .carte__media{border-radius:0}
 .cartes-demo__pile{display:grid;gap:16px}
+.carte>.chip{align-self:flex-start}
 .lettre{position:relative;overflow:hidden;border-radius:var(--r-xl);padding:clamp(24px,4vw,40px);background:var(--bleu-profond);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
 .lettre::before{content:"";position:absolute;inset:0;background:var(--safran);opacity:.13;-webkit-mask:var(--m-rosace) 0 0/150px repeat;mask:var(--m-rosace) 0 0/150px repeat}
-.lettre>*{position:relative}
+.lettre>*{position:relative;min-width:0}
 .lettre .h3{color:#fff;font-size:26px}
 .lettre p{color:rgba(255,255,255,.78);font-size:15px;margin-block-start:6px}
 .lettre .champ{background:rgba(255,255,255,.96);border-color:transparent;color:var(--encre)}
@@ -258,7 +261,7 @@ body{font-size:16px}
 .lien-wa{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#fff;opacity:.9}
 .lien-wa:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:1100px){.bloc,.bloc--large{grid-column:span 6}.cartes-demo{grid-template-columns:1fr 1fr}}
-@media (max-width:760px){.bloc,.bloc--large{grid-column:1/-1}.cartes-demo{grid-template-columns:1fr}.lettre{grid-template-columns:1fr}}
+@media (max-width:760px){.bloc,.bloc--large{grid-column:1/-1}.cartes-demo{grid-template-columns:1fr}.lettre{grid-template-columns:1fr}.lettre__actions{justify-items:stretch}}
 
 /* ---------- Photographie ---------- */
 .photos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:150px;gap:12px}
@@ -305,6 +308,10 @@ body{font-size:16px}
   <symbol id="i-vent" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/></symbol>
   <symbol id="i-goutte" viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/></symbol>
   <symbol id="i-horloge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M15 3.5h-2.2A3.8 3.8 0 0 0 9 7.3V10H6.5v3.6H9V21h3.7v-7.4h2.6l.6-3.6h-3.2V7.8c0-.7.5-1.1 1.1-1.1H15z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M4.5 4h4l11 16h-4zM19.5 4l-6.2 7.1M4.5 20l6.4-7.3"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-3.3a2.2 2.2 0 0 1 4.4 0V16M11.5 10.5V16"/></symbol>
+  <symbol id="i-lien" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
   <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z"/><path d="M9 8.5c0 3 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2.4-1.8-2.8-2.8l.8-1-1-2z"/></symbol>
   <symbol id="em-khatam" viewBox="-50 -50 100 100"><rect x="-34" y="-34" width="68" height="68" fill="var(--em1,#B4532F)"/><rect x="-34" y="-34" width="68" height="68" fill="var(--em1,#B4532F)" transform="rotate(45)"/><rect x="-26" y="-26" width="52" height="52" fill="none" stroke="var(--em3,#F6F0E6)" stroke-width="2.2" opacity=".55"/><rect x="-26" y="-26" width="52" height="52" fill="none" stroke="var(--em3,#F6F0E6)" stroke-width="2.2" opacity=".55" transform="rotate(45)"/><circle r="15.5" fill="var(--em3,#F6F0E6)"/><rect x="-7.6" y="-7.6" width="15.2" height="15.2" fill="var(--em2,#E2A13B)"/><rect x="-7.6" y="-7.6" width="15.2" height="15.2" fill="var(--em2,#E2A13B)" transform="rotate(45)"/></symbol>
   <symbol id="em-fenetre" viewBox="0 0 100 124"><path d="M5 124V76A45 45 0 1 1 95 76V124Z" fill="var(--em1,#0E2F4F)"/><g clip-path="url(#clip-fenetre)"><rect x="0" y="0" width="100" height="124" fill="url(#ciel)"/><circle cx="50" cy="90" r="20" fill="#F4C76B"/><rect x="0" y="90" width="100" height="40" fill="#1F5A8C"/><path d="M9 99c7-3 13-3 20 0s13 3 20 0 13-3 20 0 13 3 20 0M9 108c7-3 13-3 20 0s13 3 20 0 13-3 20 0 13 3 20 0" fill="none" stroke="#F6F0E6" stroke-width="2.4" opacity=".75"/></g></symbol>
@@ -319,7 +326,7 @@ body{font-size:16px}
       <svg class="logo__embleme" aria-hidden="true"><use href="#em-khatam"/></svg>
       <span class="logo__latin">Azul</span>
     </a>
-    <div class="da-barre__titre"><b>Direction artistique</b><span>Maquette · étape 1 · à valider</span></div>
+    <div class="da-barre__titre"><b>Direction artistique</b><span>Étape 1 · à valider</span></div>
     <nav aria-label="Sections de la planche">
       <a href="#accueil">Accueil</a><a href="#logo">Logo</a><a href="#palette">Couleurs</a><a href="#typographie">Typographie</a><a href="#motifs">Motifs</a><a href="#arcs">Arcs</a><a href="#composants">Composants</a><a href="#photographie">Photo</a>
     </nav>
@@ -345,9 +352,9 @@ body{font-size:16px}
   <div class="container">
     <div class="ouverture__grille">
       <div>
-        <span class="kicker revele">Azul · le média du Souss-Massa</span>
-        <h1 class="display revele" data-delai="1" style="margin-block-start:18px">Moderne par la forme, <em>oriental</em> par la matière.</h1>
-        <p class="chapo revele" data-delai="2">Azul se lit comme un magazine haut de gamme : beaucoup d'air, une grande typographie, des photos qui respirent. Son identité vient du pays lui-même : la terre de Taroudant, le bleu des barques, le safran des souks, la géométrie du zellige et l'arc des portes de Tiznit. Rien de folklorique : des matières et des formes, traitées avec précision, en français, en arabe et en anglais.</p>
+        <span class="kicker">Azul · le média du Souss-Massa</span>
+        <h1 class="display" style="margin-block-start:18px">Moderne par la forme, <em>oriental</em> par la matière.</h1>
+        <p class="chapo">Azul se lit comme un magazine haut de gamme : beaucoup d'air, une grande typographie, des photos qui respirent. Son identité vient du pays lui-même : la terre de Taroudant, le bleu des barques, le safran des souks, la géométrie du zellige et l'arc des portes de Tiznit. Rien de folklorique : des matières et des formes, traitées avec précision, en français, en arabe et en anglais.</p>
       </div>
       <div class="ouverture__medaillon" data-medaillon="rosace" data-rayon="4.6" data-epaisseur="1.1"></div>
     </div>
@@ -411,7 +418,7 @@ body{font-size:16px}
     <div class="ticker" aria-label="En continu" data-t-attr="aria-label:en_continu">
       <span class="ticker__label" data-t="en_continu">En continu</span>
       <div class="ticker__fil"><div class="ticker__piste" data-anime-boucle>
-        <a href="#" data-t="tk1"></a><a href="#" data-t="tk2"></a><a href="#" data-t="tk3"></a><a href="#" data-t="tk4"></a>
+        <a href="#" data-t="tk1"><b>10:42</b> Agadir : la corniche réservée aux piétons dimanche pour le semi-marathon</a><a href="#" data-t="tk2"><b>09:15</b> Météo marine : houle de 3 m attendue samedi entre Imsouane et Aglou</a><a href="#" data-t="tk3"><b>08:30</b> Taroudant : les inscriptions au festival des arts populaires sont ouvertes</a><a href="#" data-t="tk4"><b>07:55</b> Tiznit : les bijoutiers de la médina présentent leurs créations à Rabat</a>
       </div></div>
     </div>
 
@@ -421,22 +428,22 @@ body{font-size:16px}
           <article class="hero-a__slide is-actif" data-slide="0" data-slide-texte>
             <div class="hero-a__haut"><span class="chip chip--decouvrir" data-t="s1_rub">Découvrir</span><span class="kicker" style="--kc:var(--ink-3)" data-t="a_la_une">À la une</span></div>
             <h2 class="display" data-t="s1_titre">Imsouane, la vague et le village</h2>
-            <p class="chapo" data-t="s1_chapo"></p>
+            <p class="chapo" data-t="s1_chapo">Au nord d'Agadir, le petit port de pêche est devenu une étape mondiale du surf sans perdre son âme. Reportage au fil d'une journée.</p>
             <div class="meta"><span data-t="redaction">La rédaction</span><span data-t="s1_meta">Reportage vidéo · 12 min</span><span class="rangee" style="gap:4px"><span class="badge badge--langue" lang="fr">FR</span><span class="badge badge--langue" lang="ar">ع</span><span class="badge badge--langue" lang="en">EN</span></span></div>
             <div class="hero-a__actions"><a href="#" class="btn btn--plein"><svg class="ico ico--plein" aria-hidden="true"><use href="#i-play"/></svg><span data-t="regarder">Regarder</span></a><a href="#" class="btn btn--contour"><span data-t="lire">Lire l'article</span><svg class="ico ico--sens" aria-hidden="true"><use href="#i-fleche"/></svg></a></div>
           </article>
           <article class="hero-a__slide" data-slide="1" data-slide-texte>
             <div class="hero-a__haut"><span class="chip chip--economie" data-t="s2_rub">Économie</span><span class="kicker" style="--kc:var(--ink-3)" data-t="a_la_une">À la une</span></div>
-            <h2 class="display" data-t="s2_titre"></h2>
-            <p class="chapo" data-t="s2_chapo"></p>
-            <div class="meta"><span data-t="redaction">La rédaction</span><span data-t="s2_meta"></span><span class="rangee" style="gap:4px"><span class="badge badge--langue" lang="fr">FR</span><span class="badge badge--langue" lang="ar">ع</span><span class="badge badge--langue" lang="en">EN</span></span></div>
+            <h2 class="display" data-t="s2_titre">Argan : les coopératives de femmes misent sur la traçabilité</h2>
+            <p class="chapo" data-t="s2_chapo">Dans le Souss, l'« or liquide » change d'échelle. Enquête sur une filière qui veut mieux rémunérer celles qui la font vivre.</p>
+            <div class="meta"><span data-t="redaction">La rédaction</span><span data-t="s2_meta">Enquête · 8 min de lecture</span><span class="rangee" style="gap:4px"><span class="badge badge--langue" lang="fr">FR</span><span class="badge badge--langue" lang="ar">ع</span><span class="badge badge--langue" lang="en">EN</span></span></div>
             <div class="hero-a__actions"><a href="#" class="btn btn--plein"><span data-t="lire">Lire l'article</span><svg class="ico ico--sens" aria-hidden="true"><use href="#i-fleche"/></svg></a><a href="#" class="btn btn--contour"><svg class="ico" aria-hidden="true"><use href="#i-casque"/></svg><span data-t="ecouter">Écouter</span></a></div>
           </article>
           <article class="hero-a__slide" data-slide="2" data-slide-texte>
             <div class="hero-a__haut"><span class="chip chip--culture" data-t="s3_rub">Culture</span><span class="kicker" style="--kc:var(--ink-3)" data-t="a_la_une">À la une</span></div>
-            <h2 class="display" data-t="s3_titre"></h2>
-            <p class="chapo" data-t="s3_chapo"></p>
-            <div class="meta"><span data-t="redaction">La rédaction</span><span data-t="s3_meta"></span><span class="rangee" style="gap:4px"><span class="badge badge--langue" lang="fr">FR</span><span class="badge badge--langue" lang="ar">ع</span><span class="badge badge--langue is-absente" lang="en" title="Pas encore traduit en anglais">EN</span></span></div>
+            <h2 class="display" data-t="s3_titre">Tafraout, le granit rose et la saison des amandiers</h2>
+            <p class="chapo" data-t="s3_chapo">Au cœur de l'Anti-Atlas, la floraison attire chaque hiver musiciens d'ahwach et visiteurs. Notre guide pour en profiter.</p>
+            <div class="meta"><span data-t="redaction">La rédaction</span><span data-t="s3_meta">Guide · 6 min de lecture</span><span class="rangee" style="gap:4px"><span class="badge badge--langue" lang="fr">FR</span><span class="badge badge--langue" lang="ar">ع</span><span class="badge badge--langue is-absente" lang="en" title="Pas encore traduit en anglais">EN</span></span></div>
             <div class="hero-a__actions"><a href="#" class="btn btn--plein"><span data-t="lire">Lire l'article</span><svg class="ico ico--sens" aria-hidden="true"><use href="#i-fleche"/></svg></a><a href="#" class="btn btn--contour"><svg class="ico" aria-hidden="true"><use href="#i-casque"/></svg><span data-t="ecouter">Écouter</span></a></div>
           </article>
         </div>
@@ -451,9 +458,9 @@ body{font-size:16px}
       </div>
       <div class="container">
         <div class="hero-a__controles" role="group" aria-label="Choisir une une" data-t-attr="aria-label:choisir_une">
-          <button type="button" class="ctrl is-actif" data-aller="0"><span class="arc ctrl__vignette" data-arc="plein"><img src="assets/img/imsouane-surf-p.webp" alt="" width="880" height="1100"></span><span class="ctrl__textes"><span class="ctrl__rub" data-t="s1_rub">Découvrir</span><span class="ctrl__titre" data-t="s1_titre">Imsouane, la vague et le village</span></span><span class="progres"><i></i></span></button>
-          <button type="button" class="ctrl" data-aller="1"><span class="arc ctrl__vignette" data-arc="plein"><img src="assets/img/argan-plantation-p.webp" alt="" width="880" height="1100" loading="lazy"></span><span class="ctrl__textes"><span class="ctrl__rub" data-t="s2_rub"></span><span class="ctrl__titre" data-t="s2_titre"></span></span><span class="progres"><i></i></span></button>
-          <button type="button" class="ctrl" data-aller="2"><span class="arc ctrl__vignette" data-arc="plein"><img src="assets/img/tafraout-granit-p.webp" alt="" width="880" height="1100" loading="lazy"></span><span class="ctrl__textes"><span class="ctrl__rub" data-t="s3_rub"></span><span class="ctrl__titre" data-t="s3_titre"></span></span><span class="progres"><i></i></span></button>
+          <button type="button" class="ctrl is-actif" data-aller="0"><span class="arc ctrl__vignette" data-arc="plein"><img src="assets/img/imsouane-surf-v.webp" alt="" width="132" height="162"></span><span class="ctrl__textes"><span class="ctrl__rub" data-t="s1_rub">Découvrir</span><span class="ctrl__titre" data-t="s1_titre">Imsouane, la vague et le village</span></span><span class="progres"><i></i></span></button>
+          <button type="button" class="ctrl" data-aller="1"><span class="arc ctrl__vignette" data-arc="plein"><img src="assets/img/argan-plantation-v.webp" alt="" width="132" height="162" loading="lazy"></span><span class="ctrl__textes"><span class="ctrl__rub" data-t="s2_rub">Économie</span><span class="ctrl__titre" data-t="s2_titre">Argan : les coopératives de femmes misent sur la traçabilité</span></span><span class="progres"><i></i></span></button>
+          <button type="button" class="ctrl" data-aller="2"><span class="arc ctrl__vignette" data-arc="plein"><img src="assets/img/tafraout-granit-v.webp" alt="" width="132" height="162" loading="lazy"></span><span class="ctrl__textes"><span class="ctrl__rub" data-t="s3_rub">Culture</span><span class="ctrl__titre" data-t="s3_titre">Tafraout, le granit rose et la saison des amandiers</span></span><span class="progres"><i></i></span></button>
         </div>
       </div>
     </section>
@@ -511,26 +518,26 @@ body{font-size:16px}
         <article class="hero-b__slide is-actif" data-slide="0" data-slide-texte>
           <span class="chip" data-t="s1_rub">Découvrir</span>
           <h2 class="display" data-t="s1_titre">Imsouane, la vague et le village</h2>
-          <p class="chapo" data-t="s1_chapo"></p>
+          <p class="chapo" data-t="s1_chapo">Au nord d'Agadir, le petit port de pêche est devenu une étape mondiale du surf sans perdre son âme. Reportage au fil d'une journée.</p>
           <div class="rangee"><a href="#" class="btn btn--safran"><svg class="ico ico--plein" aria-hidden="true"><use href="#i-play"/></svg><span data-t="regarder">Regarder</span></a><a href="#" class="btn btn--verre"><span data-t="lire">Lire l'article</span><svg class="ico ico--sens" aria-hidden="true"><use href="#i-fleche"/></svg></a></div>
         </article>
         <article class="hero-b__slide" data-slide="1" data-slide-texte>
-          <span class="chip" data-t="s2_rub"></span>
-          <h2 class="display" data-t="s2_titre"></h2>
-          <p class="chapo" data-t="s2_chapo"></p>
+          <span class="chip" data-t="s2_rub">Économie</span>
+          <h2 class="display" data-t="s2_titre">Argan : les coopératives de femmes misent sur la traçabilité</h2>
+          <p class="chapo" data-t="s2_chapo">Dans le Souss, l'« or liquide » change d'échelle. Enquête sur une filière qui veut mieux rémunérer celles qui la font vivre.</p>
           <div class="rangee"><a href="#" class="btn btn--safran"><span data-t="lire">Lire l'article</span><svg class="ico ico--sens" aria-hidden="true"><use href="#i-fleche"/></svg></a><a href="#" class="btn btn--verre"><svg class="ico" aria-hidden="true"><use href="#i-casque"/></svg><span data-t="ecouter">Écouter</span></a></div>
         </article>
         <article class="hero-b__slide" data-slide="2" data-slide-texte>
-          <span class="chip" data-t="s3_rub"></span>
-          <h2 class="display" data-t="s3_titre"></h2>
-          <p class="chapo" data-t="s3_chapo"></p>
+          <span class="chip" data-t="s3_rub">Culture</span>
+          <h2 class="display" data-t="s3_titre">Tafraout, le granit rose et la saison des amandiers</h2>
+          <p class="chapo" data-t="s3_chapo">Au cœur de l'Anti-Atlas, la floraison attire chaque hiver musiciens d'ahwach et visiteurs. Notre guide pour en profiter.</p>
           <div class="rangee"><a href="#" class="btn btn--safran"><span data-t="lire">Lire l'article</span><svg class="ico ico--sens" aria-hidden="true"><use href="#i-fleche"/></svg></a><a href="#" class="btn btn--verre"><svg class="ico" aria-hidden="true"><use href="#i-casque"/></svg><span data-t="ecouter">Écouter</span></a></div>
         </article>
       </div>
       <div class="container hero-b__cartes" role="group" aria-label="Choisir une une" data-t-attr="aria-label:choisir_une">
-        <button type="button" class="ctrl ctrl--verre is-actif" data-aller="0"><span class="arc ctrl__vignette" data-arc="plein"><img src="assets/img/imsouane-surf-p.webp" alt="" width="880" height="1100" loading="lazy"></span><span class="ctrl__textes"><span class="ctrl__rub" data-t="s1_rub">Découvrir</span><span class="ctrl__titre" data-t="s1_titre">Imsouane, la vague et le village</span></span><span class="progres"><i></i></span></button>
-        <button type="button" class="ctrl ctrl--verre" data-aller="1"><span class="arc ctrl__vignette" data-arc="plein"><img src="assets/img/argan-plantation-p.webp" alt="" width="880" height="1100" loading="lazy"></span><span class="ctrl__textes"><span class="ctrl__rub" data-t="s2_rub"></span><span class="ctrl__titre" data-t="s2_titre"></span></span><span class="progres"><i></i></span></button>
-        <button type="button" class="ctrl ctrl--verre" data-aller="2"><span class="arc ctrl__vignette" data-arc="plein"><img src="assets/img/tafraout-granit-p.webp" alt="" width="880" height="1100" loading="lazy"></span><span class="ctrl__textes"><span class="ctrl__rub" data-t="s3_rub"></span><span class="ctrl__titre" data-t="s3_titre"></span></span><span class="progres"><i></i></span></button>
+        <button type="button" class="ctrl ctrl--verre is-actif" data-aller="0"><span class="arc ctrl__vignette" data-arc="plein"><img src="assets/img/imsouane-surf-v.webp" alt="" width="132" height="162" loading="lazy"></span><span class="ctrl__textes"><span class="ctrl__rub" data-t="s1_rub">Découvrir</span><span class="ctrl__titre" data-t="s1_titre">Imsouane, la vague et le village</span></span><span class="progres"><i></i></span></button>
+        <button type="button" class="ctrl ctrl--verre" data-aller="1"><span class="arc ctrl__vignette" data-arc="plein"><img src="assets/img/argan-plantation-v.webp" alt="" width="132" height="162" loading="lazy"></span><span class="ctrl__textes"><span class="ctrl__rub" data-t="s2_rub">Économie</span><span class="ctrl__titre" data-t="s2_titre">Argan : les coopératives de femmes misent sur la traçabilité</span></span><span class="progres"><i></i></span></button>
+        <button type="button" class="ctrl ctrl--verre" data-aller="2"><span class="arc ctrl__vignette" data-arc="plein"><img src="assets/img/tafraout-granit-v.webp" alt="" width="132" height="162" loading="lazy"></span><span class="ctrl__textes"><span class="ctrl__rub" data-t="s3_rub">Culture</span><span class="ctrl__titre" data-t="s3_titre">Tafraout, le granit rose et la saison des amandiers</span></span><span class="progres"><i></i></span></button>
       </div>
       <div class="frise"></div>
     </section>
@@ -551,7 +558,7 @@ body{font-size:16px}
           <div class="plaque plaque--sable"><span class="logo"><svg class="logo__embleme" aria-hidden="true"><use href="#em-khatam"/></svg><span class="logo__noms"><span class="logo__latin">Azul</span><span class="logo__autres"><span lang="ar">أزول</span><i></i><span lang="zgh-Tfng">ⴰⵣⵓⵍ</span></span></span></span></div>
           <div class="plaque plaque--nuit"><span class="logo"><svg class="logo__embleme" aria-hidden="true" style="--em1:#E27D56;--em3:#0B1220"><use href="#em-khatam"/></svg><span class="logo__noms"><span class="logo__latin">Azul</span><span class="logo__autres"><span lang="ar">أزول</span><i></i><span lang="zgh-Tfng">ⴰⵣⵓⵍ</span></span></span></span></div>
         </div>
-        <div class="piste__favicons"><svg width="48" height="48" viewBox="-50 -50 100 100" aria-hidden="true" style="background:#F6F0E6"><use href="#em-khatam"/></svg><svg width="32" height="32" viewBox="-50 -50 100 100" aria-hidden="true" style="background:#0B1220;--em1:#E27D56;--em3:#0B1220"><use href="#em-khatam"/></svg><svg width="20" height="20" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#em-khatam"/></svg><span class="note">favicon, application</span></div>
+        <div class="piste__favicons"><svg width="48" height="48" aria-hidden="true" style="background:#F6F0E6"><use href="#em-khatam" x="7" y="6" width="35" height="36"/></svg><svg width="32" height="32" aria-hidden="true" style="background:#0B1220;--em1:#E27D56;--em3:#0B1220"><use href="#em-khatam" x="4" y="4" width="23" height="24"/></svg><svg width="20" height="20" aria-hidden="true"><use href="#em-khatam" x="3" y="2" width="14" height="15"/></svg><span class="note">favicon, application</span></div>
         <div><span class="kicker">Piste 1</span><h3>Khatam, l'étoile</h3><p>L'étoile à huit branches du zellige (deux carrés entrelacés) en terre de Taroudant, un cœur safran. Classique, chaleureuse, immédiatement marocaine.</p></div>
       </div>
       <div class="piste revele" data-delai="1">
@@ -559,7 +566,7 @@ body{font-size:16px}
           <div class="plaque plaque--sable"><span class="logo logo--fenetre"><svg class="logo__embleme" viewBox="0 0 100 124" aria-hidden="true"><use href="#em-fenetre"/></svg><span class="logo__noms"><span class="logo__latin">AZUL</span><span class="logo__autres"><span lang="ar">أزول</span><i></i><span lang="zgh-Tfng">ⴰⵣⵓⵍ</span></span></span></span></div>
           <div class="plaque plaque--nuit"><span class="logo logo--fenetre"><svg class="logo__embleme" viewBox="0 0 100 124" aria-hidden="true" style="--em1:#1A2640"><use href="#em-fenetre"/></svg><span class="logo__noms"><span class="logo__latin">AZUL</span><span class="logo__autres"><span lang="ar">أزول</span><i></i><span lang="zgh-Tfng">ⴰⵣⵓⵍ</span></span></span></span></div>
         </div>
-        <div class="piste__favicons"><svg width="48" height="48" viewBox="-12 -6 124 136" aria-hidden="true" style="background:#F6F0E6"><use href="#em-fenetre"/></svg><svg width="32" height="32" viewBox="-12 -6 124 136" aria-hidden="true" style="background:#0B1220"><use href="#em-fenetre"/></svg><svg width="20" height="20" viewBox="-12 -6 124 136" aria-hidden="true"><use href="#em-fenetre"/></svg><span class="note">favicon, application</span></div>
+        <div class="piste__favicons"><svg width="48" height="48" aria-hidden="true" style="background:#F6F0E6"><use href="#em-fenetre" x="7" y="6" width="35" height="36"/></svg><svg width="32" height="32" aria-hidden="true" style="background:#0B1220"><use href="#em-fenetre" x="4" y="4" width="23" height="24"/></svg><svg width="20" height="20" aria-hidden="true"><use href="#em-fenetre" x="3" y="2" width="14" height="15"/></svg><span class="note">favicon, application</span></div>
         <div><span class="kicker">Piste 2</span><h3>La fenêtre, le couchant</h3><p>Un arc outrepassé ouvert sur un coucher de soleil atlantique : la côte et l'architecture réunies. Nom en capitales espacées, plus contemporain, très « chaîne ».</p></div>
       </div>
       <div class="piste revele" data-delai="2">
@@ -567,7 +574,7 @@ body{font-size:16px}
           <div class="plaque plaque--sable"><span class="logo logo--ogive"><svg class="logo__embleme" viewBox="0 0 100 112" aria-hidden="true"><use href="#em-ogive"/></svg><span class="logo__noms"><span class="logo__latin">azul</span><span class="logo__autres"><span lang="ar">أزول</span><i></i><span lang="zgh-Tfng">ⴰⵣⵓⵍ</span></span></span></span></div>
           <div class="plaque plaque--nuit"><span class="logo logo--ogive"><svg class="logo__embleme" viewBox="0 0 100 112" aria-hidden="true" style="--em1:#E27D56"><use href="#em-ogive"/></svg><span class="logo__noms"><span class="logo__latin">azul</span><span class="logo__autres"><span lang="ar">أزول</span><i></i><span lang="zgh-Tfng">ⴰⵣⵓⵍ</span></span></span></span></div>
         </div>
-        <div class="piste__favicons"><svg width="48" height="48" viewBox="-14 -10 128 132" aria-hidden="true" style="background:#F6F0E6"><use href="#em-ogive"/></svg><svg width="32" height="32" viewBox="-14 -10 128 132" aria-hidden="true" style="background:#0B1220;--em1:#E27D56"><use href="#em-ogive"/></svg><svg width="20" height="20" viewBox="-14 -10 128 132" aria-hidden="true"><use href="#em-ogive"/></svg><span class="note">favicon, application</span></div>
+        <div class="piste__favicons"><svg width="48" height="48" aria-hidden="true" style="background:#F6F0E6"><use href="#em-ogive" x="7" y="6" width="35" height="36"/></svg><svg width="32" height="32" aria-hidden="true" style="background:#0B1220;--em1:#E27D56"><use href="#em-ogive" x="4" y="4" width="23" height="24"/></svg><svg width="20" height="20" aria-hidden="true"><use href="#em-ogive" x="3" y="2" width="14" height="15"/></svg><span class="note">favicon, application</span></div>
         <div><span class="kicker">Piste 3</span><h3>L'ogive, monogramme A</h3><p>Le « A » d'Azul dessiné comme un arc brisé, avec un soleil sous la clé. Un signe simple et souple, en minuscules, qui se décline facilement (podcasts, vidéos).</p></div>
       </div>
     </div>
@@ -627,7 +634,7 @@ body{font-size:16px}
         <p class="citation">« Ici, l'océan donne le rythme, et la montagne garde la mémoire. »</p>
       </div>
       <div class="specimen revele" data-delai="1" lang="ar" dir="rtl">
-        <div class="specimen__langue"><span>العربية</span><span lang="fr" dir="ltr">El Messiri · IBM Plex Sans Arabic · Amiri</span></div>
+        <div class="specimen__langue"><span>العربية</span><span lang="fr" dir="ltr">El Messiri · Plex · Amiri</span></div>
         <span class="chip chip--decouvrir">اكتشف</span>
         <p class="h2">سوس، بين المحيط والجبال</p>
         <p class="chapo">من شواطئ إمسوان إلى قرى الأطلس الصغير، تُروى المنطقة بثلاث لغات.</p>
@@ -726,7 +733,7 @@ body{font-size:16px}
     <div class="ticker" style="margin-block-end:clamp(24px,4vw,40px)" aria-label="En continu" data-t-attr="aria-label:en_continu">
       <span class="ticker__label" data-t="en_continu">En continu</span>
       <div class="ticker__fil"><div class="ticker__piste" data-anime-boucle>
-        <a href="#" data-t="tk1"></a><a href="#" data-t="tk2"></a><a href="#" data-t="tk3"></a><a href="#" data-t="tk4"></a>
+        <a href="#" data-t="tk1"><b>10:42</b> Agadir : la corniche réservée aux piétons dimanche pour le semi-marathon</a><a href="#" data-t="tk2"><b>09:15</b> Météo marine : houle de 3 m attendue samedi entre Imsouane et Aglou</a><a href="#" data-t="tk3"><b>08:30</b> Taroudant : les inscriptions au festival des arts populaires sont ouvertes</a><a href="#" data-t="tk4"><b>07:55</b> Tiznit : les bijoutiers de la médina présentent leurs créations à Rabat</a>
       </div></div>
     </div>
     <div class="container">
@@ -736,6 +743,7 @@ body{font-size:16px}
           <div class="rangee"><a href="#" class="btn btn--plein"><span data-t="lire">Lire l'article</span><svg class="ico ico--sens" aria-hidden="true"><use href="#i-fleche"/></svg></a><a href="#" class="btn btn--contour"><svg class="ico" aria-hidden="true"><use href="#i-casque"/></svg><span data-t="ecouter">Écouter</span></a><a href="#" class="btn btn--safran" data-t="abonner">S'abonner</a><a href="#" class="lien"><span data-t="tout_voir">Tout voir</span><svg class="ico ico--sens" aria-hidden="true"><use href="#i-fleche"/></svg></a></div>
           <div class="rangee"><span class="chip" data-t="nav_actu">Actualités</span><span class="chip chip--societe" data-t="nav_societe">Société</span><span class="chip chip--economie" data-t="nav_economie">Économie</span><span class="chip chip--culture" data-t="nav_culture">Culture</span><span class="chip chip--sport" data-t="nav_sport">Sport</span><span class="chip chip--decouvrir" data-t="nav_decouvrir">Découvrir</span><span class="chip chip--videos" data-t="nav_videos">Vidéos</span><span class="chip chip--podcasts" data-t="nav_podcasts">Podcasts</span></div>
           <div class="rangee"><span class="badge badge--live" data-t="en_direct">En direct</span><span class="badge badge--nouveau" data-t="nouveau">Nouveau</span><span class="badge badge--langue" lang="fr">FR</span><span class="badge badge--langue" lang="ar">ع</span><span class="badge badge--langue is-absente" lang="en">EN</span><span class="note" data-t="langues_note">Langues disponibles (barré : pas encore traduit)</span></div>
+          <div class="rangee"><span class="note" data-t="partager">Partager</span><a href="#" class="btn-icone" aria-label="WhatsApp"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg></a><a href="#" class="btn-icone" aria-label="Facebook"><svg class="ico" aria-hidden="true"><use href="#i-facebook"/></svg></a><a href="#" class="btn-icone" aria-label="X"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></a><a href="#" class="btn-icone" aria-label="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg></a><button type="button" class="btn-icone" aria-label="Copier le lien" data-t-attr="aria-label:copier"><svg class="ico" aria-hidden="true"><use href="#i-lien"/></svg></button><span class="segments" role="group" aria-label="Taille du texte" data-t-attr="aria-label:taille_texte" style="margin-inline-start:8px"><button type="button" aria-pressed="false" aria-label="Réduire le texte" data-t-attr="aria-label:texte_moins">A−</button><button type="button" aria-pressed="true" aria-label="Agrandir le texte" data-t-attr="aria-label:texte_plus" style="font-size:16px">A+</button></span></div>
           <div class="rangee"><div class="segments" role="tablist" aria-label="Période"><button type="button" role="tab" aria-selected="true" data-t="auj">Aujourd'hui</button><button type="button" role="tab" aria-selected="false" data-t="demain">Demain</button><button type="button" role="tab" aria-selected="false" data-t="sept_jours">7 jours</button></div><div class="langues" role="group" aria-label="Langue"><button type="button" data-langue="fr" lang="fr" aria-pressed="true">FR</button><button type="button" data-langue="ar" lang="ar" aria-pressed="false">ع</button><button type="button" data-langue="en" lang="en" aria-pressed="false">EN</button></div><button type="button" class="btn-icone theme-btn" data-theme-toggle aria-pressed="false" aria-label="Thème sombre"><svg class="ico ico-soleil" aria-hidden="true"><use href="#i-soleil"/></svg><svg class="ico ico-lune" aria-hidden="true"><use href="#i-lune"/></svg></button></div>
         </div>
 
@@ -814,7 +822,7 @@ body{font-size:16px}
           <p class="note" data-t="lecteur_note">Lecture simulée : la maquette ne contient pas de son. En ligne, le lecteur reste en bas de l'écran pendant la navigation.</p>
         </div>
 
-        <div class="bloc revele" data-delai="2" style="align-content:stretch">
+        <div class="bloc revele" data-delai="2">
           <span class="bloc__titre">Recherche</span>
           <div class="champ" style="max-width:none"><svg class="ico" aria-hidden="true"><use href="#i-recherche"/></svg><input type="search" placeholder="Rechercher" data-t-attr="placeholder:recherche_ph;aria-label:rechercher" aria-label="Rechercher"><kbd style="font:600 11px var(--f-texte);border:1px solid var(--line-2);border-radius:6px;padding:2px 7px;color:var(--ink-3);margin-inline-end:10px">/</kbd></div>
           <div class="rangee"><span class="note" data-t="suggestions">Suggestions :</span><a href="#" class="chip chip--decouvrir" data-t="sug1">Imsouane</a><a href="#" class="chip chip--culture" data-t="sug2">Timitar</a><a href="#" class="chip chip--economie" data-t="sug3">Argan</a></div>
@@ -926,6 +934,7 @@ window.TEXTES = {
     pod_episode: 'Ép. 12 — Les gardiens des igoudar', pod_emission: 'Les Voix du Souss', lecture: 'Lecture', pause: 'Pause',
     lecteur_note: 'Lecture simulée : la maquette ne contient pas de son. En ligne, le lecteur reste en bas de l\'écran pendant la navigation.',
     suggestions: 'Suggestions :', sug1: 'Imsouane', sug2: 'Timitar', sug3: 'Argan', recherche_note: 'Résultats instantanés dans la langue affichée, saisie en arabe possible.',
+    partager: 'Partager', copier: 'Copier le lien', taille_texte: 'Taille du texte', texte_moins: 'Réduire le texte', texte_plus: 'Agrandir le texte',
     lettre_kicker: 'Chaque vendredi', lettre_titre: 'La lettre du Souss, dans votre boîte', lettre_texte: 'L\'essentiel de la semaine en cinq minutes, en français, en arabe ou en anglais.',
     email_ph: 'Votre adresse e-mail', whatsapp: 'Rejoindre la chaîne WhatsApp'
   },
@@ -960,6 +969,7 @@ window.TEXTES = {
     pod_episode: 'الحلقة 12 — حراس إيكودار', pod_emission: 'أصوات سوس', lecture: 'تشغيل', pause: 'إيقاف مؤقت',
     lecteur_note: 'تشغيل تجريبي: النموذج لا يتضمن صوتًا. في الموقع، يبقى المشغل أسفل الشاشة أثناء التصفح.',
     suggestions: 'اقتراحات:', sug1: 'إمسوان', sug2: 'تيميتار', sug3: 'الأركان', recherche_note: 'نتائج فورية باللغة المعروضة، مع إمكانية الكتابة بالعربية.',
+    partager: 'شارك', copier: 'نسخ الرابط', taille_texte: 'حجم النص', texte_moins: 'تصغير النص', texte_plus: 'تكبير النص',
     lettre_kicker: 'كل يوم جمعة', lettre_titre: 'رسالة سوس في بريدك', lettre_texte: 'أهم أخبار الأسبوع في خمس دقائق، بالعربية أو الفرنسية أو الإنجليزية.',
     email_ph: 'بريدك الإلكتروني', whatsapp: 'انضم إلى قناة واتساب'
   },
@@ -994,6 +1004,7 @@ window.TEXTES = {
     pod_episode: 'Ep. 12 — The keepers of the igoudar', pod_emission: 'Voices of the Souss', lecture: 'Play', pause: 'Pause',
     lecteur_note: 'Simulated playback: the mockup contains no sound. On the live site, the player stays at the bottom of the screen while browsing.',
     suggestions: 'Suggestions:', sug1: 'Imsouane', sug2: 'Timitar', sug3: 'Argan', recherche_note: 'Instant results in the language shown; Arabic input supported.',
+    partager: 'Share', copier: 'Copy link', taille_texte: 'Text size', texte_moins: 'Smaller text', texte_plus: 'Larger text',
     lettre_kicker: 'Every Friday', lettre_titre: 'The Souss letter, in your inbox', lettre_texte: 'The week\'s essentials in five minutes, in English, French or Arabic.',
     email_ph: 'Your email address', whatsapp: 'Join the WhatsApp channel'
   }

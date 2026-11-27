@@ -1,0 +1,18 @@
+[
+ {"nom": "01-ouverture", "selecteur": "haut", "largeur": 1440, "hauteur": 900, "langue": "fr", "theme": "light"},
+ {"nom": "02-accueil-variante-a", "selecteur": "#accueil .apercu", "decalage": -64, "largeur": 1440, "hauteur": 900, "langue": "fr", "theme": "light"},
+ {"nom": "03-accueil-variante-b", "selecteur": ".apercu+.container+.apercu", "decalage": -64, "largeur": 1440, "hauteur": 900, "langue": "fr", "theme": "light"},
+ {"nom": "04-variante-a-en-arabe", "selecteur": "#accueil .apercu", "decalage": -64, "largeur": 1440, "hauteur": 900, "langue": "ar", "theme": "light"},
+ {"nom": "05-variante-b-en-arabe", "selecteur": ".apercu+.container+.apercu", "decalage": -64, "largeur": 1440, "hauteur": 900, "langue": "ar", "theme": "light"},
+ {"nom": "06-logo-trois-pistes", "selecteur": "#logo .grille-3", "decalage": -110, "largeur": 1440, "hauteur": 900, "langue": "fr", "theme": "light"},
+ {"nom": "07-couleurs", "selecteur": "#palette .nuancier", "decalage": -90, "largeur": 1440, "hauteur": 900, "langue": "fr", "theme": "light"},
+ {"nom": "08-typographie", "selecteur": "#typographie .specimens", "decalage": -90, "largeur": 1440, "hauteur": 900, "langue": "fr", "theme": "light"},
+ {"nom": "09-motifs", "selecteur": "#motifs .motifs", "decalage": -90, "largeur": 1440, "hauteur": 900, "langue": "fr", "theme": "light"},
+ {"nom": "10-arcs", "selecteur": "#arcs", "decalage": -40, "largeur": 1440, "hauteur": 900, "langue": "fr", "theme": "light"},
+ {"nom": "11-composants", "selecteur": "#composants .ticker", "decalage": -30, "largeur": 1440, "hauteur": 900, "langue": "fr", "theme": "light"},
+ {"nom": "12-composants-arabe-sombre", "selecteur": ".cartes-demo", "decalage": -120, "largeur": 1440, "hauteur": 900, "langue": "ar", "theme": "dark"},
+ {"nom": "13-photographie", "selecteur": "#photographie .principes", "decalage": -90, "largeur": 1440, "hauteur": 900, "langue": "fr", "theme": "light"},
+ {"nom": "14-mobile-variante-a", "selecteur": "#accueil .apercu", "decalage": -64, "largeur": 390, "hauteur": 844, "langue": "fr", "theme": "light"},
+ {"nom": "15-mobile-variante-a-arabe-sombre", "selecteur": "#accueil .apercu", "decalage": -64, "largeur": 390, "hauteur": 844, "langue": "ar", "theme": "dark"},
+ {"nom": "16-mobile-variante-b", "selecteur": ".apercu+.container+.apercu", "decalage": -64, "largeur": 390, "hauteur": 844, "langue": "fr", "theme": "light"}
+]

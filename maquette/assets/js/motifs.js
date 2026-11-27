@@ -136,7 +136,7 @@
       return d(a) - d(b);
     });
     const id = 'md' + Math.random().toString(36).slice(2, 7);
-    const paths = proches.map((s, i) => `<path pathLength="1" class="trace" style="animation-delay:${(i * 0.035).toFixed(3)}s" d="${ptsPath(s.map((p) => [c + p[0] * k, c + p[1] * k]))}"/>`).join('');
+    const paths = proches.map((s, i) => `<path pathLength="1" class="trace"${i === 0 ? ' fill="currentColor" fill-opacity=".16" stroke-width="1.6"' : ''} style="animation-delay:${(i * 0.035).toFixed(3)}s" d="${ptsPath(s.map((p) => [c + p[0] * k, c + p[1] * k]))}"/>`).join('');
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${taille} ${taille}" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="${c}" cy="${c}" r="${c - 1}"/></clipPath></defs><g clip-path="url(#${id})" fill="none" stroke="currentColor" stroke-width="${o.epaisseur || 1.2}" stroke-linejoin="round">${paths}</g><circle cx="${c}" cy="${c}" r="${c - 1}" fill="none" stroke="currentColor" stroke-width="${o.epaisseur || 1.2}" pathLength="1" class="trace"/></svg>`;
   }
 
