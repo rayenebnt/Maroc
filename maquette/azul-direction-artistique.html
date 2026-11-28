@@ -62,7 +62,7 @@
 /* Rôles — thème clair « Sable » (par défaut) ; .theme-clair / .theme-sombre forcent un thème sur un bloc */
 :root,.theme-clair{
   --bg:var(--sable); --bg-2:var(--sable-2); --surface:var(--creme); --surface-2:#F8F2E8;
-  --ink:var(--encre); --ink-2:var(--encre-2); --ink-3:#666A74;
+  --ink:var(--encre); --ink-2:var(--encre-2); --ink-3:#5F636D;
   --line:rgba(20,26,38,.11); --line-2:rgba(20,26,38,.2);
   --accent:var(--terre); --lien:var(--terre-fonce); --info:var(--bleu); --nature:var(--argan); --alerte:var(--henne);
   --verre:rgba(255,251,245,.72);
@@ -200,7 +200,6 @@ body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;ba
 .btn:active{transform:scale(.97)}
 .btn--plein{background:var(--terre);color:#fff;box-shadow:0 10px 24px -12px rgba(180,83,47,.8)}
 .btn--plein:hover{background:var(--terre-fonce)}
-.btn--safran{background:var(--grad-safran);color:var(--encre);box-shadow:0 10px 24px -12px rgba(183,121,31,.9)}
 .btn--contour{border:1.5px solid var(--line-2);color:var(--ink)}
 .btn--contour:hover{border-color:var(--ink)}
 .btn--verre{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -934,19 +933,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           <span class="chip" data-t="s1_rub">Découvrir</span>
           <h2 class="display" data-t="s1_titre">Imsouane, la vague et le village</h2>
           <p class="chapo" data-t="s1_chapo">Au nord d'Agadir, le petit port de pêche est devenu une étape mondiale du surf sans perdre son âme. Reportage au fil d'une journée.</p>
-          <div class="rangee"><a href="#" class="btn btn--safran"><svg class="ico ico--plein" aria-hidden="true"><use href="#i-play"/></svg><span data-t="regarder">Regarder</span></a><a href="#" class="btn btn--verre"><span data-t="lire">Lire l'article</span><svg class="ico ico--sens" aria-hidden="true"><use href="#i-fleche"/></svg></a></div>
+          <div class="rangee"><a href="#" class="btn btn--plein"><svg class="ico ico--plein" aria-hidden="true"><use href="#i-play"/></svg><span data-t="regarder">Regarder</span></a><a href="#" class="btn btn--verre"><span data-t="lire">Lire l'article</span><svg class="ico ico--sens" aria-hidden="true"><use href="#i-fleche"/></svg></a></div>
         </article>
         <article class="hero-b__slide" data-slide="1" data-slide-texte>
           <span class="chip" data-t="s2_rub">Économie</span>
           <h2 class="display" data-t="s2_titre">Argan : les coopératives de femmes misent sur la traçabilité</h2>
           <p class="chapo" data-t="s2_chapo">Dans le Souss, l'« or liquide » change d'échelle. Enquête sur une filière qui veut mieux rémunérer celles qui la font vivre.</p>
-          <div class="rangee"><a href="#" class="btn btn--safran"><span data-t="lire">Lire l'article</span><svg class="ico ico--sens" aria-hidden="true"><use href="#i-fleche"/></svg></a><a href="#" class="btn btn--verre"><svg class="ico" aria-hidden="true"><use href="#i-casque"/></svg><span data-t="ecouter">Écouter</span></a></div>
+          <div class="rangee"><a href="#" class="btn btn--plein"><span data-t="lire">Lire l'article</span><svg class="ico ico--sens" aria-hidden="true"><use href="#i-fleche"/></svg></a><a href="#" class="btn btn--verre"><svg class="ico" aria-hidden="true"><use href="#i-casque"/></svg><span data-t="ecouter">Écouter</span></a></div>
         </article>
         <article class="hero-b__slide" data-slide="2" data-slide-texte>
           <span class="chip" data-t="s3_rub">Culture</span>
           <h2 class="display" data-t="s3_titre">Tafraout, le granit rose et la saison des amandiers</h2>
           <p class="chapo" data-t="s3_chapo">Au cœur de l'Anti-Atlas, la floraison attire chaque hiver musiciens d'ahwach et visiteurs. Notre guide pour en profiter.</p>
-          <div class="rangee"><a href="#" class="btn btn--safran"><span data-t="lire">Lire l'article</span><svg class="ico ico--sens" aria-hidden="true"><use href="#i-fleche"/></svg></a><a href="#" class="btn btn--verre"><svg class="ico" aria-hidden="true"><use href="#i-casque"/></svg><span data-t="ecouter">Écouter</span></a></div>
+          <div class="rangee"><a href="#" class="btn btn--plein"><span data-t="lire">Lire l'article</span><svg class="ico ico--sens" aria-hidden="true"><use href="#i-fleche"/></svg></a><a href="#" class="btn btn--verre"><svg class="ico" aria-hidden="true"><use href="#i-casque"/></svg><span data-t="ecouter">Écouter</span></a></div>
         </article>
       </div>
       <div class="container hero-b__cartes" role="group" aria-label="Choisir une une" data-t-attr="aria-label:choisir_une">
@@ -1009,7 +1008,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <div class="teinte revele" data-delai="1"><div class="teinte__bloc" style="background:#141A26;color:#F6F0E6"><span>Aa</span><span>Texte</span></div><div class="teinte__infos"><b>Encre</b><code>#141A26</code><span>Texte, titres. Secondaire <code>#5B5F6B</code>.</span><span class="contraste" data-contraste="#5B5F6B|#F6F0E6">—</span></div></div>
       <div class="teinte revele" data-delai="2"><div class="teinte__bloc" style="background:#B4532F;color:#fff"><span>Aa</span><span>Principale</span></div><div class="teinte__infos"><b>Terre de Taroudant</b><code>#B4532F</code><span>Identité, boutons, filets. Liens en <code>#9E4428</code>.</span><span class="contraste" data-contraste="#FFFFFF|#B4532F">—</span><span class="contraste" data-contraste="#9E4428|#F6F0E6">—</span></div></div>
       <div class="teinte revele" data-delai="3"><div class="teinte__bloc" style="background:#1F5A8C;color:#fff"><span>Aa</span><span>Secondaire</span></div><div class="teinte__infos"><b>Bleu des barques</b><code>#1F5A8C</code><span>Navigation, info, océan. Profond <code>#0E2F4F</code>.</span><span class="contraste" data-contraste="#1F5A8C|#F6F0E6">—</span></div></div>
-      <div class="teinte revele"><div class="teinte__bloc" style="background:var(--grad-safran);color:#141A26"><span>Aa</span><span>Accent</span></div><div class="teinte__infos"><b>Safran</b><code>#E2A13B</code><span>Mises en avant, avec du texte encre (jamais l'inverse).</span><span class="contraste" data-contraste="#141A26|#E2A13B">—</span></div></div>
+      <div class="teinte revele"><div class="teinte__bloc" style="background:var(--grad-safran);color:#141A26"><span>Aa</span><span>Accent</span></div><div class="teinte__infos"><b>Safran</b><code>#E2A13B</code><span>Filets, étoiles et mises en avant, avec du texte encre. Jamais sur les boutons.</span><span class="contraste" data-contraste="#141A26|#E2A13B">—</span></div></div>
       <div class="teinte revele" data-delai="1"><div class="teinte__bloc" style="background:#2F6B52;color:#fff"><span>Aa</span><span>Nature</span></div><div class="teinte__infos"><b>Vert argan</b><code>#2F6B52</code><span>Économie verte, nature, motifs.</span><span class="contraste" data-contraste="#2F6B52|#F6F0E6">—</span></div></div>
       <div class="teinte revele" data-delai="2"><div class="teinte__bloc" style="background:#C8372D;color:#fff"><span>Aa</span><span>Direct</span></div><div class="teinte__infos"><b>Rouge henné</b><code>#C8372D</code><span>Uniquement : direct, urgent, alertes.</span><span class="contraste" data-contraste="#FFFFFF|#C8372D">—</span></div></div>
       <div class="teinte revele" data-delai="3"><div class="teinte__bloc" style="background:#0B1220;color:#F3EDE3"><span>Aa</span><span>Sombre</span></div><div class="teinte__infos"><b>Nuit atlantique</b><code>#0B1220</code><span>Fond du thème sombre, surfaces <code>#121B2E</code>.</span><span class="contraste" data-contraste="#F3EDE3|#0B1220">—</span><span class="contraste" data-contraste="#E27D56|#0B1220">—</span></div></div>
@@ -1155,7 +1154,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <div class="composants">
         <div class="bloc bloc--large revele">
           <span class="bloc__titre">Boutons, rubriques, badges</span>
-          <div class="rangee"><a href="#" class="btn btn--plein"><span data-t="lire">Lire l'article</span><svg class="ico ico--sens" aria-hidden="true"><use href="#i-fleche"/></svg></a><a href="#" class="btn btn--contour"><svg class="ico" aria-hidden="true"><use href="#i-casque"/></svg><span data-t="ecouter">Écouter</span></a><a href="#" class="btn btn--safran" data-t="abonner">S'abonner</a><a href="#" class="lien"><span data-t="tout_voir">Tout voir</span><svg class="ico ico--sens" aria-hidden="true"><use href="#i-fleche"/></svg></a></div>
+          <div class="rangee"><a href="#" class="btn btn--plein"><span data-t="lire">Lire l'article</span><svg class="ico ico--sens" aria-hidden="true"><use href="#i-fleche"/></svg></a><a href="#" class="btn btn--contour"><svg class="ico" aria-hidden="true"><use href="#i-casque"/></svg><span data-t="ecouter">Écouter</span></a><a href="#" class="btn btn--plein" data-t="abonner">S'abonner</a><a href="#" class="lien"><span data-t="tout_voir">Tout voir</span><svg class="ico ico--sens" aria-hidden="true"><use href="#i-fleche"/></svg></a></div>
           <div class="rangee"><span class="chip" data-t="nav_actu">Actualités</span><span class="chip chip--societe" data-t="nav_societe">Société</span><span class="chip chip--economie" data-t="nav_economie">Économie</span><span class="chip chip--culture" data-t="nav_culture">Culture</span><span class="chip chip--sport" data-t="nav_sport">Sport</span><span class="chip chip--decouvrir" data-t="nav_decouvrir">Découvrir</span><span class="chip chip--videos" data-t="nav_videos">Vidéos</span><span class="chip chip--podcasts" data-t="nav_podcasts">Podcasts</span></div>
           <div class="rangee"><span class="badge badge--live" data-t="en_direct">En direct</span><span class="badge badge--nouveau" data-t="nouveau">Nouveau</span><span class="badge badge--langue" lang="fr">FR</span><span class="badge badge--langue" lang="ar">ع</span><span class="badge badge--langue is-absente" lang="en">EN</span><span class="note" data-t="langues_note">Langues disponibles (barré : pas encore traduit)</span></div>
           <div class="rangee"><span class="note" data-t="partager">Partager</span><a href="#" class="btn-icone" aria-label="WhatsApp"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg></a><a href="#" class="btn-icone" aria-label="Facebook"><svg class="ico" aria-hidden="true"><use href="#i-facebook"/></svg></a><a href="#" class="btn-icone" aria-label="X"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></a><a href="#" class="btn-icone" aria-label="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg></a><button type="button" class="btn-icone" aria-label="Copier le lien" data-t-attr="aria-label:copier"><svg class="ico" aria-hidden="true"><use href="#i-lien"/></svg></button><span class="segments" role="group" aria-label="Taille du texte" data-t-attr="aria-label:taille_texte" style="margin-inline-start:8px"><button type="button" aria-pressed="false" aria-label="Réduire le texte" data-t-attr="aria-label:texte_moins">A−</button><button type="button" aria-pressed="true" aria-label="Agrandir le texte" data-t-attr="aria-label:texte_plus" style="font-size:16px">A+</button></span></div>
@@ -1299,9 +1298,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="valider">
       <div class="choix choix--retenu revele"><b>1 · La page d'accueil</b><p>Retenue : <strong>variante A « Fenêtre »</strong>.</p></div>
       <div class="choix choix--retenu revele" data-delai="1"><b>2 · Le logo</b><p>Retenue : <strong>piste 1, l'étoile khatam</strong>. Le nom « Azul » reste provisoire.</p></div>
-      <div class="choix choix--retenu revele" data-delai="2"><b>3 · Couleurs et thème sombre</b><p>Retenues telles quelles, <strong>thème sombre compris</strong>.</p></div>
+      <div class="choix choix--retenu revele" data-delai="2"><b>3 · Couleurs et thème sombre</b><p>Retenues, <strong>thème sombre compris</strong>. Les boutons sont en <strong>terre de Taroudant</strong>, jamais dorés.</p></div>
       <div class="choix choix--retenu revele"><b>4 · Typographie</b><p>Retenue telle quelle : <strong>Fraunces et Inter</strong>, <strong>El Messiri et IBM Plex Sans Arabic</strong>.</p></div>
-      <div class="choix choix--retenu revele" data-delai="1"><b>5 · Motif principal</b><p>À l'essai : <strong>Tiznit</strong> (losanges amazighs). Un seul réglage permet de passer au khatam ou à la rosace.</p></div>
+      <div class="choix choix--retenu revele" data-delai="1"><b>5 · Motif principal</b><p>À l'essai : <strong>Tiznit</strong> (losanges amazighs), <strong>en fond sur toute la page</strong>. Un seul réglage permet de passer au khatam ou à la rosace.</p></div>
       <div class="choix choix--retenu revele" data-delai="2"><b>6 · La région</b><p><strong>Tout le Souss-Massa</strong> : six préfectures et provinces, d'Agadir à Tata.</p></div>
     </div>
   </div>

@@ -52,7 +52,7 @@
 /* Rôles — thème clair « Sable » (par défaut) ; .theme-clair / .theme-sombre forcent un thème sur un bloc */
 :root,.theme-clair{
   --bg:var(--sable); --bg-2:var(--sable-2); --surface:var(--creme); --surface-2:#F8F2E8;
-  --ink:var(--encre); --ink-2:var(--encre-2); --ink-3:#666A74;
+  --ink:var(--encre); --ink-2:var(--encre-2); --ink-3:#5F636D;
   --line:rgba(20,26,38,.11); --line-2:rgba(20,26,38,.2);
   --accent:var(--terre); --lien:var(--terre-fonce); --info:var(--bleu); --nature:var(--argan); --alerte:var(--henne);
   --verre:rgba(255,251,245,.72);
@@ -190,7 +190,6 @@ body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;ba
 .btn:active{transform:scale(.97)}
 .btn--plein{background:var(--terre);color:#fff;box-shadow:0 10px 24px -12px rgba(180,83,47,.8)}
 .btn--plein:hover{background:var(--terre-fonce)}
-.btn--safran{background:var(--grad-safran);color:var(--encre);box-shadow:0 10px 24px -12px rgba(183,121,31,.9)}
 .btn--contour{border:1.5px solid var(--line-2);color:var(--ink)}
 .btn--contour:hover{border-color:var(--ink)}
 .btn--verre{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}

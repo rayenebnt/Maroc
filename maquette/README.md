@@ -14,6 +14,8 @@ Maquette du futur site (nom provisoire « Azul »), réalisée d'après [`PROMPT
 **Choix retenus (étape 1)** : variante A « Fenêtre », logo piste 1 (étoile khatam), palette et typographies telles quelles,
 motif **Tiznit à l'essai**, région : **tout le Souss-Massa** (six préfectures et provinces).
 
+**Retours du 28/11/2026** : plus aucun bouton doré (tous en terre de Taroudant) ; motif Tiznit en fond sur toute la page.
+
 ## Fichiers
 
 | Fichier | Usage |
@@ -66,7 +68,8 @@ Les liens vers les articles, vidéos, podcasts et destinations affichent « Cett
 ### Motif principal interchangeable
 
 Le motif est un seul réglage : `<html data-motif="tiznit">` dans `index.html` (valeurs : `tiznit`, `khatam`, `rosace`).
-Il pilote les fonds, le médaillon derrière l'arc, les pochettes de podcasts et la bande newsletter.
+Il pilote le fond de toute la page (sections claires, bande vidéos, pied de page), le médaillon derrière l'arc,
+les pochettes de podcasts et la bande newsletter. Les cartes et panneaux (météo, prières, encadrés) restent unis pour la lecture.
 
 ## Mesures (Chromium sans carte graphique)
 

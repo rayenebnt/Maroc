@@ -149,7 +149,7 @@
         <button type="button" class="recherche-btn" data-ouvrir-recherche ${ta([['aria-label', 'rechercher']])}>${ico('recherche')}${t('rechercher')}<kbd aria-hidden="true">/</kbd></button>
         ${langues('barre__langues')}
         ${boutonTheme()}
-        <a href="#lettre" class="btn btn--safran btn--petit barre__lettre">${t('newsletter')}</a>
+        <a href="#lettre" class="btn btn--plein btn--petit barre__lettre">${t('newsletter')}</a>
         <button type="button" class="btn-icone burger" data-ouvrir-menu aria-expanded="false" ${ta([['aria-label', 'menu']])}>${ico('menu')}</button>
       </div>
     </div>
@@ -167,7 +167,7 @@
     const action = (a) => a.video
       ? `<a href="${lienArticle(a)}" class="btn btn--plein">${ico('play', 'ico--plein')}${t('regarder')}</a><a href="${lienArticle(a)}" class="btn btn--contour">${t('lire')}${ico('fleche', 'ico--sens')}</a>`
       : `<a href="${lienArticle(a)}" class="btn btn--plein">${t('lire')}${ico('fleche', 'ico--sens')}</a><button type="button" class="btn btn--contour" data-ecouter-article="${a.id}">${ico('casque')}${t('ecouter')}</button>`;
-    return `<section class="hero-a motif motif--principal" data-carrousel data-anime aria-roledescription="carrousel" ${ta([['aria-label', 'a_la_une']])}>
+    return `<section class="hero-a" data-carrousel data-anime aria-roledescription="carrousel" ${ta([['aria-label', 'a_la_une']])}>
     <div class="container hero-a__grille">
       <div class="hero-a__textes">
         ${unes.map((a, i) => `<article class="hero-a__slide${i === 0 ? ' is-actif' : ''}${absences(a)}" data-slide="${i}" data-slide-texte${i ? ' aria-hidden="true" inert' : ''}>
@@ -299,7 +299,7 @@
     const vs = V.semaine;
     const vignette = (v) => `<a class="video" href="#video-${v.id}"><div class="video__media">${img(v.img, ...dims(v.img), '', 'loading="lazy" decoding="async"')}<span class="video__play">${ico('play', 'ico--plein')}</span><span class="badge badge--sombre video__duree">${v.duree}</span></div>${t(v.id + '_serie', 'span', 'class="video__serie"')}${t(v.id + '_titre', 'span', 'class="video__titre"')}</a>`;
     const short = (v) => `<a class="short" href="#video-${v.id}"><div class="short__media">${img(v.img, ...dims(v.img), '', 'loading="lazy" decoding="async"')}<span class="badge badge--sombre short__duree">${v.duree}</span></div>${t(v.id + '_titre', 'span', 'class="short__titre"')}</a>`;
-    return `<section class="section videos theme-sombre" id="videos" aria-labelledby="videos-titre">
+    return `<section class="section videos theme-sombre motif motif--principal fond-page" id="videos" aria-labelledby="videos-titre">
     <div class="container">
       ${teteSection(t('videos_sous'), `<span id="videos-titre" data-t="nav_videos">${esc(val('nav_videos'))}</span>`, null, ['#videos', 'tout_voir'])}
       <div class="videos__une">
@@ -309,7 +309,7 @@
           ${t(vs.id + '_serie', 'span', 'class="video__serie"')}
           ${t(vs.id + '_titre', 'h3', 'class="h2"')}
           ${t(vs.id + '_chapo', 'p', 'class="chapo"')}
-          <a href="#video-${vs.id}" class="btn btn--safran">${ico('play', 'ico--plein')}${t('regarder')}</a>
+          <a href="#video-${vs.id}" class="btn btn--plein">${ico('play', 'ico--plein')}${t('regarder')}</a>
           <div class="direct"><span class="badge badge--live" data-t="prochain_direct">${esc(val('prochain_direct'))}</span><div>${t('direct_titre', 'b')}${t('direct_quand', 'span', 'class="note"')}</div><button type="button" class="btn btn--verre btn--petit">${ico('cloche')}${t('rappel')}</button></div>
         </div>
       </div>

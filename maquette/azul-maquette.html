@@ -64,7 +64,7 @@
 /* Rôles — thème clair « Sable » (par défaut) ; .theme-clair / .theme-sombre forcent un thème sur un bloc */
 :root,.theme-clair{
   --bg:var(--sable); --bg-2:var(--sable-2); --surface:var(--creme); --surface-2:#F8F2E8;
-  --ink:var(--encre); --ink-2:var(--encre-2); --ink-3:#666A74;
+  --ink:var(--encre); --ink-2:var(--encre-2); --ink-3:#5F636D;
   --line:rgba(20,26,38,.11); --line-2:rgba(20,26,38,.2);
   --accent:var(--terre); --lien:var(--terre-fonce); --info:var(--bleu); --nature:var(--argan); --alerte:var(--henne);
   --verre:rgba(255,251,245,.72);
@@ -202,7 +202,6 @@ body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;ba
 .btn:active{transform:scale(.97)}
 .btn--plein{background:var(--terre);color:#fff;box-shadow:0 10px 24px -12px rgba(180,83,47,.8)}
 .btn--plein:hover{background:var(--terre-fonce)}
-.btn--safran{background:var(--grad-safran);color:var(--encre);box-shadow:0 10px 24px -12px rgba(183,121,31,.9)}
 .btn--contour{border:1.5px solid var(--line-2);color:var(--ink)}
 .btn--contour:hover{border-color:var(--ink)}
 .btn--verre{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -474,6 +473,8 @@ a.utile__item:hover{color:var(--ink)}
 .section{padding-block:clamp(48px,7vw,96px)}
 .section--serree{padding-block:clamp(28px,4vw,48px)}
 .section+.section{border-block-start:1px solid var(--line)}
+/* motif principal en fond de page (couleur terre, opacité du thème) : les cartes et panneaux restent unis */
+.fond-page{--motif-couleur:var(--accent)}
 .theme-sombre.section,.theme-sombre+.section{border-block-start:0}
 .tete-section{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;margin-block-end:clamp(22px,3vw,36px)}
 .tete-section>div{display:grid;gap:8px;max-width:72ch}
@@ -615,7 +616,7 @@ body.dock-ouvert,html.dock-ouvert body{padding-block-end:110px}
 .ctrl.is-actif .ctrl__titre{color:var(--lien)}
 
 /* ---------- Hero « Fenêtre » ---------- */
-.hero-a{position:relative;overflow-x:clip;padding-block:clamp(24px,3.5vw,48px) 24px;--motif-couleur:var(--accent);--fondu:linear-gradient(90deg,#000 0%,transparent 62%)}
+.hero-a{position:relative;overflow-x:clip;padding-block:clamp(24px,3.5vw,48px) 24px}
 [dir="rtl"] .hero-a{--fondu:linear-gradient(270deg,#000 0%,transparent 62%)}
 .hero-a__grille{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(28px,5vw,80px);align-items:center;min-height:min(66vh,600px)}
 .hero-a__textes{display:grid}
@@ -726,11 +727,11 @@ body.dock-ouvert,html.dock-ouvert body{padding-block-end:110px}
 .videos__media{aspect-ratio:16/10}
 .videos__media img,.video__media img,.short__media img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease-out)}
 .videos__lecteur:hover img,.video:hover img,.short:hover img{transform:scale(1.04)}
-.videos__play,.video__play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--grad-safran);color:var(--encre);box-shadow:0 12px 40px -10px rgba(0,0,0,.6);transition:transform .3s var(--ease)}
+.videos__play,.video__play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--terre);color:#fff;box-shadow:0 12px 40px -10px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.16);transition:transform .3s var(--ease),background-color .3s}
 .videos__play .ico{width:30px;height:30px}
 .video__play{width:52px;height:52px;opacity:.95}
 .video__play .ico{width:20px;height:20px}
-.videos__lecteur:hover .videos__play,.video:hover .video__play{transform:scale(1.08)}
+.videos__lecteur:hover .videos__play,.video:hover .video__play{transform:scale(1.08);background:var(--terre-fonce)}
 .videos__duree,.video__duree,.short__duree{position:absolute;inset-block-end:12px;inset-inline-end:12px}
 .videos__texte{display:grid;gap:14px;justify-items:start}
 .video__serie{font-size:calc(12px * var(--k));font-weight:700;letter-spacing:var(--track-maj);text-transform:uppercase;color:var(--safran)}
@@ -1576,7 +1577,7 @@ window.CARTE_SOUSS = {"viewBox": "0 0 1000 745", "provinces": [{"id": "agadir", 
         <button type="button" class="recherche-btn" data-ouvrir-recherche ${ta([['aria-label', 'rechercher']])}>${ico('recherche')}${t('rechercher')}<kbd aria-hidden="true">/</kbd></button>
         ${langues('barre__langues')}
         ${boutonTheme()}
-        <a href="#lettre" class="btn btn--safran btn--petit barre__lettre">${t('newsletter')}</a>
+        <a href="#lettre" class="btn btn--plein btn--petit barre__lettre">${t('newsletter')}</a>
         <button type="button" class="btn-icone burger" data-ouvrir-menu aria-expanded="false" ${ta([['aria-label', 'menu']])}>${ico('menu')}</button>
       </div>
     </div>
@@ -1594,7 +1595,7 @@ window.CARTE_SOUSS = {"viewBox": "0 0 1000 745", "provinces": [{"id": "agadir", 
     const action = (a) => a.video
       ? `<a href="${lienArticle(a)}" class="btn btn--plein">${ico('play', 'ico--plein')}${t('regarder')}</a><a href="${lienArticle(a)}" class="btn btn--contour">${t('lire')}${ico('fleche', 'ico--sens')}</a>`
       : `<a href="${lienArticle(a)}" class="btn btn--plein">${t('lire')}${ico('fleche', 'ico--sens')}</a><button type="button" class="btn btn--contour" data-ecouter-article="${a.id}">${ico('casque')}${t('ecouter')}</button>`;
-    return `<section class="hero-a motif motif--principal" data-carrousel data-anime aria-roledescription="carrousel" ${ta([['aria-label', 'a_la_une']])}>
+    return `<section class="hero-a" data-carrousel data-anime aria-roledescription="carrousel" ${ta([['aria-label', 'a_la_une']])}>
     <div class="container hero-a__grille">
       <div class="hero-a__textes">
         ${unes.map((a, i) => `<article class="hero-a__slide${i === 0 ? ' is-actif' : ''}${absences(a)}" data-slide="${i}" data-slide-texte${i ? ' aria-hidden="true" inert' : ''}>
@@ -1726,7 +1727,7 @@ window.CARTE_SOUSS = {"viewBox": "0 0 1000 745", "provinces": [{"id": "agadir", 
     const vs = V.semaine;
     const vignette = (v) => `<a class="video" href="#video-${v.id}"><div class="video__media">${img(v.img, ...dims(v.img), '', 'loading="lazy" decoding="async"')}<span class="video__play">${ico('play', 'ico--plein')}</span><span class="badge badge--sombre video__duree">${v.duree}</span></div>${t(v.id + '_serie', 'span', 'class="video__serie"')}${t(v.id + '_titre', 'span', 'class="video__titre"')}</a>`;
     const short = (v) => `<a class="short" href="#video-${v.id}"><div class="short__media">${img(v.img, ...dims(v.img), '', 'loading="lazy" decoding="async"')}<span class="badge badge--sombre short__duree">${v.duree}</span></div>${t(v.id + '_titre', 'span', 'class="short__titre"')}</a>`;
-    return `<section class="section videos theme-sombre" id="videos" aria-labelledby="videos-titre">
+    return `<section class="section videos theme-sombre motif motif--principal fond-page" id="videos" aria-labelledby="videos-titre">
     <div class="container">
       ${teteSection(t('videos_sous'), `<span id="videos-titre" data-t="nav_videos">${esc(val('nav_videos'))}</span>`, null, ['#videos', 'tout_voir'])}
       <div class="videos__une">
@@ -1736,7 +1737,7 @@ window.CARTE_SOUSS = {"viewBox": "0 0 1000 745", "provinces": [{"id": "agadir", 
           ${t(vs.id + '_serie', 'span', 'class="video__serie"')}
           ${t(vs.id + '_titre', 'h3', 'class="h2"')}
           ${t(vs.id + '_chapo', 'p', 'class="chapo"')}
-          <a href="#video-${vs.id}" class="btn btn--safran">${ico('play', 'ico--plein')}${t('regarder')}</a>
+          <a href="#video-${vs.id}" class="btn btn--plein">${ico('play', 'ico--plein')}${t('regarder')}</a>
           <div class="direct"><span class="badge badge--live" data-t="prochain_direct">${esc(val('prochain_direct'))}</span><div>${t('direct_titre', 'b')}${t('direct_quand', 'span', 'class="note"')}</div><button type="button" class="btn btn--verre btn--petit">${ico('cloche')}${t('rappel')}</button></div>
         </div>
       </div>
@@ -1949,7 +1950,7 @@ window.CARTE_SOUSS = {"viewBox": "0 0 1000 745", "provinces": [{"id": "agadir", 
 <div data-remplacer></div><script>Gabarits.monter('icones')</script>
 <header class="site-entete" id="haut" data-entete></header><script>Gabarits.monter('entete')</script>
 <div data-remplacer></div><script>Gabarits.monter('ticker')</script>
-<main id="contenu">
+<main id="contenu" class="motif motif--principal fond-page">
 <div data-remplacer></div><script>Gabarits.monter('hero')</script>
 <div data-remplacer></div><script>Gabarits.monter('aNePasManquer')</script>
 <div data-remplacer></div><script>Gabarits.monter('filMeteo')</script>
@@ -1964,7 +1965,7 @@ window.CARTE_SOUSS = {"viewBox": "0 0 1000 745", "provinces": [{"id": "agadir", 
 <div data-remplacer></div><script>Gabarits.monter('images')</script>
 <div data-remplacer></div><script>Gabarits.monter('lettre')</script>
 </main>
-<footer class="pied theme-sombre"></footer><script>Gabarits.monter('pied')</script>
+<footer class="pied theme-sombre motif motif--principal fond-page"></footer><script>Gabarits.monter('pied')</script>
 <div data-remplacer></div><script>Gabarits.monter('overlays')</script>
 <script>
 /* Azul — comportements communs de la maquette (aucune dépendance).

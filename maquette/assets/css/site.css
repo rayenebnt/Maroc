@@ -49,6 +49,8 @@ a.utile__item:hover{color:var(--ink)}
 .section{padding-block:clamp(48px,7vw,96px)}
 .section--serree{padding-block:clamp(28px,4vw,48px)}
 .section+.section{border-block-start:1px solid var(--line)}
+/* motif principal en fond de page (couleur terre, opacité du thème) : les cartes et panneaux restent unis */
+.fond-page{--motif-couleur:var(--accent)}
 .theme-sombre.section,.theme-sombre+.section{border-block-start:0}
 .tete-section{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;margin-block-end:clamp(22px,3vw,36px)}
 .tete-section>div{display:grid;gap:8px;max-width:72ch}

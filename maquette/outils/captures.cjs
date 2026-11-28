@@ -24,7 +24,8 @@ const path = require('path');
     if (c.actions) await p.waitForTimeout(800); // laisse l'en-tête escamotable réapparaître
     for (const a of c.actions || []) {
       if (a.type === 'survol') await p.hover(a.cible);
-      if (a.type === 'clic') await p.$eval(a.cible, (el) => el.click());
+      // clic DOM (insensible à l'en-tête escamotable) ; les éléments SVG n'ont pas de méthode click()
+      if (a.type === 'clic') await p.$eval(a.cible, (el) => (typeof el.click === 'function' ? el.click() : el.dispatchEvent(new MouseEvent('click', { bubbles: true }))));
       if (a.type === 'saisie') await p.keyboard.type(a.texte, { delay: 20 });
       if (a.type === 'touche') await p.keyboard.press(a.touche);
       await p.waitForTimeout(a.attente || 400);
